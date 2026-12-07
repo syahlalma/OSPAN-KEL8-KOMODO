@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Front Komodo · OSPAN Kel. 8</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+/* VOICE: lembar kajian oseanografi — tenang, presisi, setiap angka bertaut ke data.
+   IDEA: peta laut survei hidrografi; garis front adalah tokoh utamanya.
+   PICTURE: peta interaktif Selat Linta–Sape dengan front h/U³ dan SST.
+   COLOUR: laut dalam #0d4f63 dominan, air dingin-hijau #2f8f6b pendukung, karang #ff6a3d aksen.
+   TYPE & LAYOUT: Manrope judul, Source Sans 3 teks; navigasi bernomor 0–8, pita penuh. */
+:root{color-scheme:light dark;--bg:light-dark(#f5f8f8,#0b171c);--ink:light-dark(#10242b,#e4eef0);--mute:light-dark(#4f666d,#9db3b8);--card:light-dark(#ffffff,#122329);--line:light-dark(#d5e1e3,#24393f);--sea:#0d4f63;--sea2:light-dark(#0d4f63,#4fb3c8);--cold:#2f8f6b;--accent:#ff6a3d;--warn:light-dark(#fff1e8,#3a2016)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Manrope,system-ui,sans-serif;line-height:1.1;text-wrap:balance;margin:0 0 .5em}
+h2{font-size:clamp(26px,3vw,34px)}h3{font-size:19px}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.mute{color:var(--mute)}.small{font-size:14px}
+.fig{position:relative;min-height:340px}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:110px;scroll-behavior:smooth}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{font-weight:600;color:var(--mute)}td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+button,select,input{font:inherit;color:inherit}
+.btn{min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);cursor:pointer}
+.btn[aria-pressed=true]{background:var(--sea);color:#fff;border-color:var(--sea)}
+.btn:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;font-size:13px;font-weight:600}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:2000;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top{display:flex;gap:14px;align-items:center;justify-content:space-between;padding:10px max(5vw,16px);flex-wrap:wrap}
+.brand{font-family:Manrope;font-weight:800;font-size:17px}.brand span{color:var(--mute);font-weight:500}
+nav.scroll{display:flex;gap:4px;padding:0 max(5vw,16px) 8px;white-space:nowrap}
+@media(max-width:600px){.brand span:not(#demopill){display:none}.top{padding-block:6px}}
+nav a{flex:none;padding:6px 10px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:14.5px}nav a:hover{background:var(--line)}nav a b{color:var(--sea2);margin-right:4px}
+#demo{display:none;background:var(--warn);border-bottom:2px solid var(--accent);padding:10px max(5vw,16px);font-size:15px}
+#demo b{color:var(--accent)}
+details.kamus{position:relative}details.kamus summary{cursor:pointer;list-style:none;min-height:44px;display:flex;align-items:center;padding:0 12px;border:1px solid var(--line);border-radius:10px}
+details.kamus .isi{position:absolute;right:0;top:50px;width:min(420px,90vw);max-height:70vh;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;box-shadow:0 10px 30px #0003;font-size:15px}
+details.kamus dt{font-weight:700;margin-top:8px}details.kamus dd{margin:0}
+</style>
+<header>
+  <div class="top">
+    <div class="brand">Front Komodo <span>· OSPAN Kelompok 8 · Oseanografi ITB</span> <span id="demopill" class="pill" hidden style="background:#ff6a3d;color:#fff">DEMO</span></div>
+    <div style="display:flex;gap:8px;align-items:center">
+      <a id="repo" class="btn" style="text-decoration:none;display:flex;align-items:center" href="#">Repo GitHub</a>
+      <details class="kamus"><summary>Kamus kilat</summary><div class="isi"><dl>
+        <dt>Front pasut</dt><dd>Batas tajam antara air yang teraduk penuh oleh arus pasut dan air yang berlapis karena pemanasan matahari.</dd>
+        <dt>h/U³ (Simpson–Hunter)</dt><dd>Rasio kedalaman terhadap kubik kecepatan arus pasut. Kecil = teraduk, besar = berlapis. Front berada di nilai kritis.</dd>
+        <dt>Purnama–perbani</dt><dd>Siklus ~14,8 hari ketika arus pasut menguat (purnama) dan melemah (perbani) karena M2 dan S2 saling menguatkan atau melemahkan.</dd>
+        <dt>Transpor Ekman</dt><dd>Aliran bersih lapisan atas akibat angin, dibelokkan 90° ke kiri dari arah angin di belahan bumi selatan.</dd>
+        <dt>Upwelling</dt><dd>Naiknya air dingin kaya hara dari bawah ketika air permukaan didorong menjauhi pantai.</dd>
+        <dt>φ (anomali energi potensial)</dt><dd>Energi (J/m³) yang dibutuhkan untuk mengaduk kolom air sampai homogen. 0 = teraduk penuh.</dd>
+        <dt>Radius deformasi R</dt><dd>Lebar pita pantai tempat sinyal upwelling terperangkap, R = c₁/|f|.</dd>
+        <dt>Elips arus pasut</dt><dd>Lintasan ujung vektor arus satu konstituen selama satu periode: sumbu mayor, minor, dan arah putar.</dd>
+      </dl></div></details>
+    </div>
+  </div>
+  <nav class="scroll" aria-label="Panel">
+    <a href="#p0"><b>0</b>Beranda</a><a href="#p1"><b>1</b>Ringkasan</a><a href="#p2"><b>2</b>Peta</a><a href="#p3"><b>3</b>Deret waktu</a>
+    <a href="#p4"><b>4</b>Prediksi vs hasil</a><a href="#p5"><b>5</b>Uji klaim</a><a href="#p6"><b>6</b>Kalkulator</a><a href="#p7"><b>7</b>Skenario H8</a><a href="#p8"><b>8</b>Metode & data</a>
+  </nav>
+</header>
+<div id="demo" role="status"></div>
+
+<style>
+.hero{background:linear-gradient(160deg,#0d4f63 0%,#0b3a4a 55%,#123f37 100%);color:#eef7f8}
+.hero .grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:center}
+.hero h1{font-size:clamp(32px,4.6vw,52px);color:#fff}
+.hero .lead{font-size:18px;max-width:60ch;color:#cfe6ea}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}
+.stat{background:#ffffff14;border:1px solid #ffffff2a;border-radius:12px;padding:12px 14px}
+.stat .v{font-family:Manrope;font-weight:800;font-size:clamp(22px,2.6vw,30px);color:#fff}.stat .l{font-size:14px;color:#bcd8dd}
+.claimline{margin-top:16px;padding:12px 14px;border-left:4px solid var(--accent);background:#00000022;border-radius:0 10px 10px 0}
+.hero svg{width:100%;height:auto;display:block}
+@media(max-width:860px){.hero .grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="p0" class="band hero"><div class="wrap grid">
+  <div>
+    <p style="margin:0 0 10px;color:#9fd0d9">Selat Sape, Selat Linta & Taman Nasional Komodo · 119,2–120° BT; 8–9° LS · T3 Mixing · T4 Upwelling · T1 Pasut</p>
+    <h1>Di mana batas air hangat dan air dingin Komodo, dan apakah ia bergeser?</h1>
+    <p class="lead">Dua mesin pendingin bekerja bersama: arus pasut yang mengaduk selat sepanjang tahun, dan upwelling Ekman di pantai selatan pada musim timur. Front muncul di antaranya dan bernapas mengikuti purnama–perbani.</p>
+    <div class="stats" id="stats"></div>
+    <div class="claimline" id="claimline">Memuat putusan klaim…</div>
+  </div>
+  <svg viewBox="0 0 520 380" role="img" aria-label="Penampang skematis utara–selatan: Laut Flores berlapis, selat teraduk pasut, pantai selatan dengan upwelling">
+    <defs><linearGradient id="warm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2bb3c0"/><stop offset="1" stop-color="#0d4f63"/></linearGradient>
+      <linearGradient id="coldg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4fbf8f"/><stop offset="1" stop-color="#14523f"/></linearGradient></defs>
+    <rect x="0" y="70" width="520" height="250" fill="#0a3442"/>
+    <rect x="0" y="70" width="190" height="70" fill="url(#warm)"/><rect x="0" y="140" width="190" height="180" fill="#0b3140"/>
+    <path d="M190 70 C205 110 205 200 220 320 L300 320 C315 200 315 110 330 70Z" fill="url(#coldg)" opacity=".9"/>
+    <rect x="330" y="70" width="190" height="50" fill="url(#warm)" opacity=".8"/><path d="M330 120 L520 120 L520 90 C470 95 420 105 330 120Z" fill="#3aa57c" opacity=".8"/>
+    <path d="M0 320 C80 300 150 290 190 260 C215 240 230 250 260 252 C290 254 305 240 330 260 C380 300 450 315 520 330 L520 380 L0 380Z" fill="#c9b48a"/>
+    <path d="M232 70 L240 40 L262 30 L280 42 L288 70Z" fill="#8c7a55"/>
+    <g stroke="#fff" stroke-width="2" fill="none" opacity=".85"><path d="M215 250 C230 200 235 150 240 95" marker-end="url(#a)"/><path d="M305 250 C290 200 285 150 280 95" marker-end="url(#a)"/>
+      <path d="M470 160 C455 140 440 125 430 100" marker-end="url(#a)"/><path d="M380 80 L470 80" marker-end="url(#a)"/></g>
+    <defs><marker id="a" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#fff"/></marker></defs>
+    <line x1="190" y1="62" x2="190" y2="330" stroke="#ff6a3d" stroke-width="3" stroke-dasharray="6 5"/><line x1="330" y1="62" x2="330" y2="330" stroke="#ff6a3d" stroke-width="3" stroke-dasharray="6 5"/>
+    <g font-family="Manrope" font-size="14" fill="#fff" font-weight="700">
+      <text x="14" y="100">Laut Flores</text><text x="14" y="118" font-weight="500" font-size="12" fill="#cde">hangat, berlapis</text>
+      <text x="208" y="200">teraduk</text><text x="214" y="216">pasut</text>
+      <text x="350" y="160">Upwelling</text><text x="350" y="176" font-weight="500" font-size="12" fill="#cde">musim timur</text>
+      <text x="150" y="54" fill="#ff9a7a" font-size="13">front</text><text x="312" y="54" fill="#ff9a7a" font-size="13">front</text>
+      <text x="14" y="365" fill="#3a2f1a" font-size="12">utara</text><text x="474" y="365" fill="#3a2f1a" font-size="12">selatan</text>
+    </g>
+  </svg>
+</div></section>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px}@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.ringkasan p{font-size:17.5px;max-width:68ch}
+.why li{margin-bottom:10px}
+</style>
+<section id="p1" class="band"><div class="wrap">
+  <h2>1 · Ringkasan untuk Balai TN Komodo & operator selam</h2>
+  <div class="two">
+    <div class="ringkasan" id="ringkasan"><p class="mute">Memuat ringkasan…</p></div>
+    <div class="card"><h3>Pahami dalam 30 detik</h3><ul class="why">
+      <li><b>Selat = mesin aduk.</b> Arus pasut yang kencang di selat sempit mengaduk air dingin dari dasar ke permukaan, sepanjang tahun.</li>
+      <li><b>Selatan = mesin angkat.</b> Angin tenggara musim timur mendorong air permukaan menjauhi pantai selatan, lalu air dingin naik.</li>
+      <li><b>Front = batas yang bernapas.</b> Saat purnama arus lebih kuat sehingga zona aduk melebar; saat perbani menyempit.</li>
+    </ul><p class="small mute" id="katakata"></p></div>
+  </div>
+</div></section>
+
+<style>
+#p2{background:color-mix(in srgb,var(--sea) 7%,var(--bg))}
+.mapwrap{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px}@media(max-width:900px){.mapwrap{grid-template-columns:minmax(0,1fr)}}
+#map{height:min(68vh,620px);min-height:380px;border-radius:14px;border:1px solid var(--line);background:light-dark(#dfe9ec,#10262d)}
+.ctl label{display:block;font-weight:600;margin:12px 0 6px}.ctl select{width:100%;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:0 10px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}.seg .btn{flex:1 1 auto;padding:6px 10px}
+.legend .bar{height:14px;border-radius:7px;margin:6px 0 2px}.legend .ticks{display:flex;justify-content:space-between;font-size:13px;color:var(--mute)}
+.leaflet-container{font:inherit}.cellinfo{font-size:14px;margin-top:10px;min-height:3em}
+.chk{display:flex;gap:8px;align-items:center;min-height:36px;font-weight:400!important;margin:0!important}
+</style>
+<section id="p2" class="band"><div class="wrap">
+  <h2>2 · Peta interaktif: front h/U³, SST, klorofil, zonasi</h2>
+  <p class="mute" style="max-width:75ch">Klik sel mana pun untuk melihat nilainya. Garis oranye = front menurut kriteria Simpson–Hunter (rata-rata, purnama, perbani); titik = posisi front teramati di SST per musim.</p>
+  <div class="mapwrap">
+    <div id="map" role="region" aria-label="Peta interaktif"></div>
+    <div class="card ctl">
+      <label for="var">Variabel</label>
+      <select id="var">
+        <option value="S">log₁₀(h/U³) · kriteria front (D2+D8)</option>
+        <option value="sst">SST musiman (D4 MUR)</option>
+        <option value="grad">|∇SST| musiman (D4)</option>
+        <option value="chl">Klorofil-a musiman (D5)</option>
+        <option value="zona">Zonasi (B4-b)</option>
+        <option value="U_mean">Amplitudo arus pasut U (D2)</option>
+        <option value="depth">Kedalaman (D8)</option>
+      </select>
+      <label id="timelab">Waktu</label><div class="seg" id="time"></div>
+      <div class="legend" id="legend"></div>
+      <label>Lapisan</label>
+      <label class="chk"><input type="checkbox" id="l-front" checked> Front teori h/U³</label>
+      <label class="chk"><input type="checkbox" id="l-sst" checked> Front teramati SST</label>
+      <label class="chk"><input type="checkbox" id="l-ell"> Elips pasut M2/K1</label>
+      <label class="chk"><input type="checkbox" id="l-ek"> Transpor Ekman (musim aktif)</label>
+      <label class="chk"><input type="checkbox" id="l-pt" checked> Titik & transek</label>
+      <div class="cellinfo" id="cellinfo" aria-live="polite">Klik peta untuk membaca nilai sel.</div>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.chart{height:420px}.chartnote{font-size:15px;color:var(--mute);margin-top:8px;max-width:80ch}
+</style>
+<section id="p3" class="band"><div class="wrap">
+  <h2>3 · Titik virtual & deret waktu</h2>
+  <p class="mute" style="max-width:78ch">Kartu kasus ini tidak memakai stasiun pasut, jadi "stasiun" adalah titik virtual: Selat Linta (teraduk), Laut Flores (berlapis), selatan Komodo (upwelling). Sinyal ditampilkan mentah, terfilter (rata-rata bergerak 31 hari), dan residu.</p>
+  <div class="tabs" id="tabs" role="tablist"></div>
+  <div class="card"><div id="chart" class="chart"></div><div class="chartnote" id="chartnote"></div><div id="charttable" class="scroll"></div></div>
+</div></section>
+
+<section id="p4" class="band" style="background:color-mix(in srgb,var(--cold) 7%,var(--bg))"><div class="wrap">
+  <h2>4 · Prediksi H3 vs hasil data</h2>
+  <p class="mute" style="max-width:75ch">Prediksi dikunci di proposal H3 sebelum data diolah. Selisih tidak disembunyikan: penjelasannya adalah bagian dari analisis B4.</p>
+  <div class="card scroll"><table class="stack" id="predtab"><thead><tr><th>Besaran</th><th>Prediksi H3</th><th>Hasil data</th><th>Selisih</th><th>Dasar prediksi</th></tr></thead><tbody></tbody></table></div>
+  <h3 style="margin-top:28px">Hitungan B3 (rumus, masukan bersumber, hasil)</h3>
+  <div class="card scroll"><table class="stack" id="b3tab"><thead><tr><th>Kode</th><th>Hitungan</th><th>Rumus</th><th>Masukan</th><th>Hasil</th></tr></thead><tbody></tbody></table></div>
+</div></section>
+
+<style>
+.verdict{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
+.verdict .tag{font-family:Manrope;font-weight:800;font-size:clamp(22px,3vw,32px);padding:6px 16px;border-radius:12px;background:var(--accent);color:#fff}
+.ev{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}@media(max-width:900px){.ev{grid-template-columns:minmax(0,1fr)}}
+.ev .num{font-family:Manrope;font-weight:800;font-size:28px;color:var(--sea2)}
+</style>
+<section id="p5" class="band"><div class="wrap">
+  <h2>5 · Uji klaim</h2>
+  <blockquote class="card" id="klaimteks" style="margin:0 0 16px;font-style:italic"></blockquote>
+  <div class="verdict"><span class="tag" id="putusan">…</span><span class="mute" id="putusannote"></span></div>
+  <div class="ev" id="bukti"></div>
+</div></section>
+
+<style>
+#p6{background:color-mix(in srgb,var(--sea) 7%,var(--bg))}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px}@media(max-width:860px){.calc{grid-template-columns:minmax(0,1fr)}}
+.rng label{display:flex;justify-content:space-between;font-weight:600;margin-top:12px}.rng input[type=range]{width:100%;min-height:36px;accent-color:var(--sea)}
+.out .big{font-family:Manrope;font-weight:800;font-size:clamp(34px,5vw,52px);line-height:1}
+.scale{position:relative;height:16px;border-radius:8px;background:linear-gradient(90deg,#2f8f6b,#e9e5c8 50%,#0d4f63);margin:14px 0 4px}
+.scale .mk{position:absolute;top:-6px;width:4px;height:28px;background:var(--accent);border-radius:2px}.scale .cr{position:absolute;top:-4px;width:2px;height:24px;background:var(--ink)}
+.kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}.kv div{background:var(--bg);border-radius:10px;padding:10px}.kv b{display:block;font-family:Manrope;font-size:20px}
+</style>
+<section id="p6" class="band"><div class="wrap">
+  <h2>6 · Kalkulator "bagaimana jika"</h2>
+  <p class="mute" style="max-width:75ch">Nilai bawaan dibaca dari data lokasi. Geser satu parameter dan tebak arah perubahannya sebelum melihat hasil.</p>
+  <div class="seg" id="presets" style="margin-bottom:14px"></div>
+  <div class="calc">
+    <div class="card rng" id="inputs"></div>
+    <div class="card out" id="outputs"></div>
+  </div>
+</div></section>
+
+<section id="p7" class="band"><div class="wrap">
+  <h2>7 · Skenario tambahan (H8)</h2>
+  <div class="card" id="h8"></div>
+</div></section>
+
+<section id="p8" class="band" style="background:color-mix(in srgb,var(--cold) 7%,var(--bg))"><div class="wrap">
+  <h2>8 · Metode, data, keterbatasan & pembagian kerja</h2>
+  <h3>Dataset (reprodusibel)</h3>
+  <div class="card scroll"><table class="stack" id="dstab"><thead><tr><th>Kode</th><th>Data</th><th>Produk & ID</th><th>Versi</th><th>Tgl unduh</th><th>Berkas · skrip</th></tr></thead><tbody></tbody></table></div>
+  <div class="two" style="margin-top:22px">
+    <div><h3>Langkah pengolahan</h3><ol id="langkah"></ol></div>
+    <div><h3>Keterbatasan</h3><ul>
+      <li>Model pasut global (~1/30°) lebih kasar dari lebar Selat Linta; arus puncak di selat kemungkinan diremehkan sehingga letak front teori bergeser.</li>
+      <li>GLORYS12 tidak memuat gaya pasut, sehingga φ dan N² di selat mewakili kolom air tanpa aduk pasut.</li>
+      <li>MUR adalah produk L4 terisi; di bawah awan (musim barat) front tampak lebih halus.</li>
+      <li>Kriteria h/U³ mengabaikan adveksi Arlindo dan aduk oleh gelombang internal di ambang.</li>
+    </ul>
+    <h3>Pengukuran lapangan yang diperlukan (B5)</h3><ul>
+      <li>Transek CTD lintas front utara Selat Linta saat purnama dan perbani.</li>
+      <li>ADCP tertambat di Selat Linta (≥ 1 siklus purnama–perbani) untuk memvalidasi U model.</li>
+      <li>Rantai termistor di zona front dan di dua titik pantau karang.</li>
+    </ul></div>
+  </div>
+  <h3 style="margin-top:22px">Pembagian kerja</h3>
+  <div class="card scroll"><table class="stack" id="timtab"><thead><tr><th>Kode</th><th>Nama</th><th>Peran</th></tr></thead><tbody></tbody></table></div>
+  <p class="small mute" id="gen" style="margin-top:14px"></p>
+</div></section>
+
+<footer class="band small mute" style="padding-block:24px"><div class="wrap">OSPAN · FITB ITB · Kelompok 8. Semua angka dan grafik dibaca dari berkas <code>data/*.json</code> yang ditulis <code>scripts/process.py</code>.</div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
