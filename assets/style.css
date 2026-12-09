@@ -68,8 +68,12 @@ button,select,input{font:inherit;color:inherit}
 .istilah{border:0;background:none;padding:0;color:var(--link);text-decoration:underline dotted;text-underline-offset:4px;cursor:help;font:inherit}
 #pop{position:fixed;margin:0;max-width:min(340px,calc(100vw - 32px));background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:12px 14px;font-size:16px;box-shadow:0 8px 24px #0003}
 
-.petawrap{display:grid;grid-template-columns:auto minmax(240px,1fr);gap:16px;align-items:start}
-#map{aspect-ratio:.79;height:min(76vh,680px);max-width:100%;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:light-dark(#e9edee,#1c252d)}
+.petawrap{display:grid;grid-template-columns:auto minmax(260px,1fr);gap:16px;align-items:stretch}
+.samping{display:flex;flex-direction:column;gap:12px;min-width:0}
+.kartu{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin:0}
+.pilihan.tegak{flex-direction:column;margin-bottom:10px}.pilihan.tegak .btn{width:100%;text-align:left}
+details.opsi.kartu{padding:4px 16px}
+#map{aspect-ratio:.79;height:min(72vh,640px);max-width:100%;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:light-dark(#e9edee,#1c252d)}
 .leaflet-container{font:inherit}
 .leaflet-tooltip.nama{background:none;border:0;box-shadow:none;font-weight:700;font-size:13px;color:#111;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff}
 .leaflet-tooltip.nama::before{display:none}

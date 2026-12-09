@@ -60,18 +60,20 @@
   <div class="lebar">
     <h2>Lihat di peta</h2>
     <p class="mute">Pilih satu pertanyaan, lalu ketuk peta untuk membaca nilai di titik itu.</p>
-    <div class="pilihan" id="tanya">
-      <button class="btn" data-q="batas">Di mana batasnya?</button>
-      <button class="btn" data-q="dingin">Di mana airnya dingin?</button>
-      <button class="btn" data-q="subur">Di mana lautnya subur?</button>
-    </div>
-    <div class="waktu"><span id="timelab"></span><div class="pilihan kecil" id="time"></div></div>
     <div class="petawrap">
       <div id="map" role="region" aria-label="Peta interaktif perairan Komodo"></div>
-      <div class="legend" id="legend"></div>
-    </div>
-    <p class="cellinfo" id="cellinfo" aria-live="polite">Ketuk peta untuk membaca nilai.</p>
-    <details class="opsi">
+      <div class="samping">
+        <div class="legend" id="legend"></div>
+        <div class="kartu">
+          <div class="pilihan tegak" id="tanya">
+            <button class="btn" data-q="batas">Di mana batasnya?</button>
+            <button class="btn" data-q="dingin">Di mana airnya dingin?</button>
+            <button class="btn" data-q="subur">Di mana lautnya subur?</button>
+          </div>
+          <div class="waktu"><span id="timelab"></span><div class="pilihan kecil" id="time"></div></div>
+        </div>
+        <p class="cellinfo kartu" id="cellinfo" aria-live="polite">Ketuk peta untuk membaca nilai.</p>
+    <details class="opsi kartu">
       <summary>Opsi lanjutan peta</summary>
       <label for="var">Data yang ditampilkan</label>
       <select id="var">
@@ -91,6 +93,8 @@
         <label><input type="checkbox" id="l-pt"> Titik dan transek pengamatan</label>
       </div>
     </details>
+      </div>
+    </div>
   </div>
 </section>
 
