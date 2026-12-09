@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
 <title>Batas Laut Komodo · OSPAN Kel. 8</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
@@ -16,7 +17,7 @@
   <div class="top">
     <a class="brand" href="#jawaban">Batas Laut Komodo</a>
     <nav aria-label="Bagian halaman">
-      <a href="#jawaban">Jawaban</a><a href="#peta">Peta</a><a href="#kenapa">Kenapa</a><a href="#klaim">Klaim</a><a href="#coba">Coba</a><a href="#detail">Detail</a>
+      <a href="#jawaban">Jawaban</a><a href="#peta">Peta</a><a href="#kenapa">Kenapa</a><a href="#klaim">Klaim</a><a href="#coba">Coba</a><a href="#detail">Detail</a><a href="#sumber">Sumber</a>
     </nav>
   </div>
 </header>
@@ -27,8 +28,9 @@
 <section id="jawaban">
   <div class="kolom">
     <h1>Di Komodo, di mana air hangat bertemu air dingin?</h1>
-    <p class="lead">Menurut data suhu laut, batasnya ada di utara Selat Linta. Batasnya bukan garis yang diam: letaknya berubah menurut musim, dan kami menguji apakah ia juga bergeser mengikuti kuat-lemahnya arus <button class="istilah" data-k="pasut">pasang surut</button>.</p>
+    <p class="lead">Menurut data suhu laut satelit (MUR, NASA JPL, 2023–2025)<sup class="rujuk"><a href="#s-1">[1]</a></sup>, batasnya ada di utara Selat Linta. Batasnya bukan garis yang diam: letaknya berubah menurut musim, dan kami menguji apakah ia juga bergeser mengikuti kuat-lemahnya arus <button class="istilah" data-k="pasut">pasang surut</button>, seperti yang dikenal pada front pasut di perairan lain<sup class="rujuk"><a href="#s-8">[8]</a><a href="#s-12">[12]</a></sup>.</p>
     <dl class="angka" id="angka"></dl>
+    <p class="sumberkecil">Semua angka di atas adalah hasil analisis kelompok atas data <a href="#s-1">[1]</a>–<a href="#s-6">[6]</a>, bukan angka dari literatur.</p>
   </div>
   <figure class="penampang">
     <svg viewBox="0 0 400 250" role="img" aria-label="Gambar potongan laut dari utara ke selatan: Laut Flores berlapis, selat teraduk arus, dan air dingin naik di pantai selatan">
@@ -54,6 +56,7 @@
     <figcaption><span class="kunci" style="background:var(--hangat)"></span>air hangat <span class="kunci" style="background:var(--dingin)"></span>air dingin · Gambar sederhana, bukan skala sebenarnya.</figcaption>
   </figure>
   <div class="kolom" id="ringkasan"><p class="mute">Memuat penjelasan…</p></div>
+  <div class="kolom"><p class="sumberkecil">Sumber: angka dari analisis kelompok atas data <a href="#s-1">[1]</a>–<a href="#s-6">[6]</a>; penjelasan tentang angin musim timur dan upwelling mengacu pada <a href="#s-14">[14]</a>, <a href="#s-15">[15]</a>; tentang arus pasut di selat Indonesia pada <a href="#s-10">[10]</a>–<a href="#s-13">[13]</a>.</p></div>
 </section>
 
 <section id="peta">
@@ -102,11 +105,11 @@
   <div class="kolom">
     <h2>Kenapa bisa begitu?</h2>
     <h3>1. Arus mengaduk selat</h3>
-    <p>Selat di Komodo sempit, jadi arus pasang surutnya deras dan bisa mengaduk air dari bawah ke permukaan. Seberapa besar pengaruhnya pada suhu permukaan masih kami uji di bagian Cek klaim.</p>
+    <p>Selat di Komodo sempit, jadi arus pasang surutnya deras dan bisa mengaduk air dari bawah ke permukaan<sup class="rujuk"><a href="#s-10">[10]</a><a href="#s-11">[11]</a><a href="#s-12">[12]</a></sup>. Seberapa besar pengaruhnya pada suhu permukaan masih kami uji di bagian Cek klaim.</p>
     <h3>2. Angin menaikkan air dingin di selatan</h3>
-    <p>Pada musim timur, angin mendorong air permukaan menjauhi pantai selatan. Air dingin dari bawah naik menggantikannya. Ini disebut <button class="istilah" data-k="upwelling">upwelling</button>.</p>
+    <p>Pada musim timur, angin mendorong air permukaan menjauhi pantai selatan. Air dingin dari bawah naik menggantikannya. Ini disebut <button class="istilah" data-k="upwelling">upwelling</button>. Pola ini sudah dilaporkan di selatan Sumbawa dan Nusa Tenggara<sup class="rujuk"><a href="#s-14">[14]</a><a href="#s-15">[15]</a></sup>; besar transpor Ekman di Komodo kami hitung sendiri dari angin ERA5<sup class="rujuk"><a href="#s-4">[4]</a></sup>.</p>
     <h3>3. Batasnya ikut bergerak</h3>
-    <p>Menurut teori, saat <button class="istilah" data-k="purnama">pasang purnama</button> arus menguat dan daerah teraduk melebar. Saat <button class="istilah" data-k="perbani">pasang perbani</button> arus melemah dan daerah itu menyempit. Grafik di samping menunjukkan seberapa kuat pola ini di data.</p>
+    <p>Menurut teori, saat <button class="istilah" data-k="purnama">pasang purnama</button> arus menguat dan daerah teraduk melebar. Saat <button class="istilah" data-k="perbani">pasang perbani</button> arus melemah dan daerah itu menyempit<sup class="rujuk"><a href="#s-7">[7]</a><a href="#s-8">[8]</a></sup>. Grafik di samping menunjukkan seberapa kuat pola ini di data.</p>
   </div>
   <div class="grafikutama">
     <div class="pilihan" id="cerita"></div>
@@ -124,13 +127,14 @@
     <p class="putusan" id="putusan">…</p>
     <p class="mute" id="putusannote"></p>
     <ol class="bukti" id="bukti"></ol>
+    <p class="sumberkecil">Semua angka bukti berasal dari analisis kelompok atas data <a href="#s-1">[1]</a>–<a href="#s-6">[6]</a>. Putusan "benar sebagian" adalah keputusan kelompok. Kami tidak menemukan makalah terbit tentang front pasut di Selat Linta atau Komodo, jadi hasil lokal ini belum punya pembanding terbit.</p>
   </div>
 </section>
 
 <section id="coba">
   <div class="lebar">
     <h2>Coba sendiri</h2>
-    <p class="mute">Air laut tercampur atau berlapis? Itu ditentukan oleh derasnya arus dan dalamnya laut. Tebak dulu, lalu geser.</p>
+    <p class="mute">Air laut tercampur atau berlapis? Itu ditentukan oleh derasnya arus dan dalamnya laut (kriteria h/U³ dari Simpson dan Hunter<sup class="rujuk"><a href="#s-7">[7]</a></sup>; nilai batas 2,7 dari <a href="#s-9">[9]</a>, perairan Eropa, belum diuji di tropis). Tebak dulu, lalu geser.</p>
     <div class="pilihan kecil" id="presets"></div>
     <div class="calc">
       <div class="rng">
@@ -213,6 +217,34 @@
       <summary>Pembagian kerja</summary>
       <div class="scroll"><table class="stack" id="timtab"><thead><tr><th>Kode</th><th>Nama</th><th>Peran</th></tr></thead><tbody></tbody></table></div>
     </details>
+  </div>
+</section>
+
+<section id="sumber">
+  <div class="lebar">
+    <h2>Sumber</h2>
+    <p class="mute">Angka dengan tanda [n] di halaman ini mengacu ke daftar berikut. DOI sudah dicek lewat Crossref. Ringkasan isi diambil dari abstrak, bukan dari teks lengkap.</p>
+    <h3>Data yang kami olah</h3>
+    <ol class="daftar" start="1">
+      <li id="s-1">Chin, T.M., Vazquez-Cuervo, J. &amp; Armstrong, E.M. (2017). A multi-scale high-resolution analysis of global sea surface temperature. <i>Remote Sensing of Environment</i> 200, 154–169. doi:10.1016/j.rse.2017.07.029. Produk: NASA JPL MUR-JPL-L4-GLOB-v4.1, harian, 2023–2025.</li>
+      <li id="s-2">Copernicus Marine Service, GLOBAL_ANALYSISFORECAST_PHY_001_024, SMOC <code>cmems_mod_glo_phy_anfc_merged-uv_PT1H-i</code> (arus pasut utide/vtide, 1/12°, per jam), 2023–2025.</li>
+      <li id="s-3">Jean-Michel, L. dkk. (2021). The Copernicus Global 1/12° Oceanic and Sea Ice GLORYS12 Reanalysis. <i>Frontiers in Earth Science</i> 9. doi:10.3389/feart.2021.698876. Produk: GLOBAL_MULTIYEAR_PHY_001_030, bulanan.</li>
+      <li id="s-4">Hersbach, H. dkk. (2020). The ERA5 global reanalysis. <i>Quarterly Journal of the Royal Meteorological Society</i> 146, 1999–2049. doi:10.1002/qj.3803. Angin 10 m, ERA5 single levels.</li>
+      <li id="s-5">Copernicus Marine Service, OCEANCOLOUR_GLO_BGC_L4_MY_009_104, klorofil-a L4 bebas celah 4 km, harian, 2023–2025.</li>
+      <li id="s-6">GEBCO Compilation Group (2026). GEBCO_2026 Grid, 15 detik busur (dipakai untuk kedalaman dan garis pantai).</li>
+    </ol>
+    <h3>Literatur</h3>
+    <ol class="daftar" start="7">
+      <li id="s-7">Simpson, J.H. &amp; Hunter, J.R. (1974). Fronts in the Irish Sea. <i>Nature</i> 250, 404–406. doi:10.1038/250404a0.</li>
+      <li id="s-8">Simpson, J.H. &amp; Bowers, D. (1981). Models of stratification and frontal movement in shelf seas. <i>Deep-Sea Research A</i> 28(7), 727–738. doi:10.1016/0198-0149(81)90132-1.</li>
+      <li id="s-9">Simpson, J.H. &amp; Sharples, J. (1994). Does the Earth's rotation influence the location of the shelf sea fronts? <i>Journal of Geophysical Research</i> 99, 3315–3319. doi:10.1029/93JC03281. Nilai kritis log10(h/U³) = 2,7 ± 0,4 diambil dari kutipan di Sheehan, P.M.F. &amp; Berx, B. (2018), <i>Ocean Science</i> 14, 225–236, doi:10.5194/os-14-225-2018, bukan dari halaman aslinya.</li>
+      <li id="s-10">Ffield, A. &amp; Gordon, A.L. (1996). Tidal mixing signatures in the Indonesian Seas. <i>Journal of Physical Oceanography</i> 26(9), 1924–1937. doi:10.1175/1520-0485(1996)026&lt;1924:TMSITI&gt;2.0.CO;2.</li>
+      <li id="s-11">Hatayama, T., Awaji, T. &amp; Akitomo, K. (1996). Tidal currents in the Indonesian Seas and their effect on transport and mixing. <i>Journal of Geophysical Research</i> 101(C5), 12353–12373. doi:10.1029/96JC00036.</li>
+      <li id="s-12">Ray, R.D. &amp; Susanto, R.D. (2016). Tidal mixing signatures in the Indonesian seas from high-resolution sea surface temperature data. <i>Geophysical Research Letters</i> 43(15), 8115–8123. doi:10.1002/2016GL069485.</li>
+      <li id="s-13">Susanto, R.D. &amp; Ray, R.D. (2022). Seasonal and interannual variability of tidal mixing signatures in Indonesian seas from high-resolution sea surface temperature. <i>Remote Sensing</i> 14(8), 1934. doi:10.3390/rs14081934.</li>
+      <li id="s-14">Simanjuntak, F. &amp; Lin, T.H. (2022). Monsoon effects on chlorophyll-a, sea surface temperature, and Ekman dynamics variability along the southern coast of Lesser Sunda Islands. <i>Remote Sensing</i> 14(7), 1682. doi:10.3390/rs14071682.</li>
+      <li id="s-15">Taufikurahman, Q. &amp; Hidayat, R. (2017). Coastal upwelling in southern coast of Sumbawa Island, Indonesia. <i>IOP Conf. Ser.: Earth Environ. Sci.</i> 54, 012075. doi:10.1088/1755-1315/54/1/012075.</li>
+    </ol>
   </div>
 </section>
 

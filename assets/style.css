@@ -1,22 +1,21 @@
 /* Gaya: artikel penjelasan sains. Satu warna = satu arti:
    biru = air dingin, jingga = air hangat, hijau = upwelling/subur, hitam = garis batas. */
 :root{
-  color-scheme:light dark;
-  --bg:light-dark(#fafaf7,#12171d);
-  --surface:light-dark(#ffffff,#1a212a);
-  --ink:light-dark(#17212b,#e8ebee);
-  --mute:light-dark(#5b6773,#a3adb8);
-  --line:light-dark(#e3e3dd,#2e3842);
-  --link:light-dark(#1f4e8c,#8cb8ee);
+  color-scheme:light; /* tema terang tetap, tidak mengikuti mode gelap perangkat */
+  --bg:#fafaf7;
+  --surface:#ffffff;
+  --ink:#17212b;
+  --mute:#5b6773;
+  --line:#e3e3dd;
+  --link:#1f4e8c;
   --primary:#1f4e8c;
   --dingin:#2c7bb6;
   --hangat:#e08a3c;
   --subur:#1b9e77;
-  --warn:light-dark(#fdf3dc,#3b2f14);
+  --warn:#fdf3dc;
   --warnline:#b7791f;
   --judul:"Source Serif 4",Georgia,serif;
 }
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{scroll-padding-top:72px;scroll-behavior:smooth}
@@ -73,7 +72,7 @@ button,select,input{font:inherit;color:inherit}
 .kartu{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin:0}
 .pilihan.tegak{flex-direction:column;margin-bottom:10px}.pilihan.tegak .btn{width:100%;text-align:left}
 details.opsi.kartu{padding:4px 16px}
-#map{aspect-ratio:.79;height:min(72vh,640px);max-width:100%;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:light-dark(#e9edee,#1c252d)}
+#map{aspect-ratio:.79;height:min(72vh,640px);max-width:100%;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#e9edee}
 .leaflet-container{font:inherit}
 .leaflet-tooltip.nama{background:none;border:0;box-shadow:none;font-weight:700;font-size:13px;color:#111;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff}
 .leaflet-tooltip.nama::before{display:none}
@@ -130,3 +129,8 @@ th{font-weight:600;color:var(--mute)}td.n{text-align:right;font-variant-numeric:
 }
 footer{margin-top:64px;padding:24px 16px;border-top:1px solid var(--line);font-size:15px;color:var(--mute)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+.rujuk{font-size:.7em;line-height:0;margin-left:1px}.rujuk a{text-decoration:none;padding:0 1px}
+.sumberkecil{font-size:15px;color:var(--mute);margin:8px 0 0}
+.daftar{padding-left:2.2em}.daftar li{margin-bottom:8px;font-size:16px;scroll-margin-top:80px}
+.daftar li:target{background:var(--warn)}

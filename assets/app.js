@@ -84,7 +84,7 @@ const CM = {
   diverge: ['#2c7bb6','#8cbbd9','#f7f5ef','#f0be8a','#e08a3c'],
 };
 const ZC = {1: '#2c7bb6', 2: '#6e5598', 3: '#1b9e77', 4: '#e08a3c'};
-const LAND = '#cdbb93';
+const LAND = '#5f7d4e', LAND_LINE = '#33472a';  /* hijau tua: jelas beda dari skala biru–jingga laut */
 const hex = h => [1,3,5].map(i => parseInt(h.slice(i, i + 2), 16));
 function ramp(stops, t) {
   t = Math.max(0, Math.min(1, t)); const x = t * (stops.length - 1), i = Math.min(stops.length - 2, Math.floor(x)), f = x - i;
@@ -165,6 +165,7 @@ function legend(L, lo, hi) {
     html = `<b>${esc(judul)}</b><div class="bar" style="background:linear-gradient(90deg,${CM[L.cmap].join(',')})"></div>
       <div class="ticks"><span>${esc(kiri)}</span><span>${esc(kanan)}</span></div><div class="mute">${esc(angka)}</div>`;
   }
+  html += `<div class="baris"><span class="kunci" style="background:${LAND};border:1px solid ${LAND_LINE}"></span>Daratan</div>`;
   if ($('#l-front').checked) html += '<div class="baris"><span class="garis"></span>Garis batas (teori)</div>';
   if ($('#l-sst').checked) html += '<div class="baris"><span class="titik"></span>Batas dilihat dari suhu</div>';
   $('#legend').innerHTML = html;
@@ -203,7 +204,7 @@ function mapInit() {
   F.features.forEach(f => {
     const p = f.properties;
     if (p.kind === 'darat') {
-      L_.geoJSON(f, {pane: 'land', style: {color: '#9c8a62', weight: 1, fillColor: LAND, fillOpacity: 1}, interactive: false}).addTo(LG.land);
+      L_.geoJSON(f, {pane: 'land', style: {color: LAND_LINE, weight: 1.5, fillColor: LAND, fillOpacity: 1}, interactive: false}).addTo(LG.land);
     } else if (p.kind === 'elips') {
       L_.polyline(f.geometry.coordinates.map(c => [c[1], c[0]]), {color: p.konstituen === 'M2' ? '#111' : '#a23b72', weight: 2, pane: 'lines'})
         .bindTooltip(`${p.konstituen} ${p.titik}: mayor ${fmt(p.mayor, 2)} m/s, minor ${fmt(p.minor, 2)} m/s, inklinasi ${fmt(p.inklinasi, 0)}°`).addTo(LG.ell);
@@ -247,7 +248,7 @@ function drawEkman() {
 /* ------------------------------------------------------------------ grafik */
 const css = n => getComputedStyle(document.body).getPropertyValue(n).trim();
 const ink = () => getComputedStyle(document.body).color;
-const garisGrid = () => matchMedia('(prefers-color-scheme: dark)').matches ? '#2e3842' : '#e3e3dd';
+const garisGrid = () => '#e3e3dd';
 function base(extra = {}) {
   const grid = garisGrid(), sumbu = {gridcolor: grid, zerolinecolor: grid, automargin: true};
   const lay = {paper_bgcolor: 'rgba(0,0,0,0)', plot_bgcolor: 'rgba(0,0,0,0)', font: {family: 'Source Sans 3, sans-serif', color: ink(), size: 13},
@@ -394,7 +395,6 @@ function detailGrafik() {
   tombol($('#tabs'), CHARTS.map(c => [c[0], c[1]]), curChart, showChart);
   /* digambar saat dibuka, karena grafik di dalam lipatan tertutup tidak punya ukuran */
   $('#d-grafik').addEventListener('toggle', () => { if ($('#d-grafik').open) showChart(curChart); });
-  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { showCerita(curCerita); if ($('#d-grafik').open) showChart(curChart); });
 }
 
 /* ------------------------------------------------------------------ tabel */
