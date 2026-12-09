@@ -12,7 +12,7 @@ dikunci di proposal). Semua HASIL dihitung oleh scripts/process.py dari data.
 # process.py menulis mode ini ke data/manifest.json; dashboard menampilkan
 # spanduk DEMO selama mode == "demo".
 # ---------------------------------------------------------------------------
-MODE = "demo"
+MODE = "real"
 
 KELOMPOK = "Kelompok 8"
 JUDUL = "Komodo: di mana batas air hangat dan air dingin?"
@@ -57,8 +57,17 @@ G = 9.81
 # U = amplitudo arus pasut rata-rata kedalaman (setara sinusoid), dihitung dari
 # <|u|^3> lewat U = (<|u|^3> / 0.4244)^(1/3)  [untuk sinusoid <|u|^3> = 4/(3*pi) U^3].
 # NILAI KRITIS: isi dari referensi yang kalian sitasi dan cek konvensinya.
-S_KRITIS = 1.85
-S_KRITIS_SUMBER = "ISI: referensi + halaman (cek konvensi SI dan definisi U)"
+S_KRITIS = 2.7
+S_KRITIS_SUMBER = (
+    "log10(h/U^3) = 2,7 ± 0,4 (h dalam m, U dalam m/s, U = amplitudo arus pasut M2) untuk paparan "
+    "barat laut Eropa: Simpson & Sharples (1994, J. Geophys. Res. 99, 3315–3319, doi:10.1029/93JC03281), "
+    "dikutip dari Sheehan & Berx (2018, Ocean Sci. 14, 225–236, doi:10.5194/os-14-225-2018). "
+    "Kriteria asal: Simpson & Hunter (1974, Nature 250, 404–406, doi:10.1038/250404a0); "
+    "pembanding 2,2 (Elliott 1979; Zhou dkk. 2008, kisaran 1,8–2,4). Nilai ini dari perairan beriklim sedang, "
+    "belum diuji di tropis; definisi U di sini (dari <|u|^3>) tidak persis amplitudo M2, sehingga nilai kritis "
+    "diperlakukan sebagai kisaran 2,3–3,1, bukan angka pasti. Angka diambil dari kutipan sekunder, bukan dari "
+    "halaman asli; periksa sebelum disitir sebagai kutipan langsung."
+)
 
 KONSTITUEN = {  # periode dalam jam
     "M2": 12.4206012, "S2": 12.0, "N2": 12.65834751, "K2": 11.96723606,
@@ -71,8 +80,12 @@ NAMA_MUSIM = {"DJF": "Musim barat (DJF)", "MAM": "Peralihan I (MAM)",
               "JJA": "Musim timur (JJA)", "SON": "Peralihan II (SON)"}
 
 # ---------------------------------------------------------------------------
-# PREDIKSI H3 (dikunci di proposal). Isi dari proposal kalian; jangan diubah
-# setelah melihat data. Nilai di bawah adalah CONTOH format untuk mode demo.
+# PREDIKSI H3. PERHATIAN: proposal dilewati, jadi angka ini BUKAN prediksi yang
+# dikunci sebelum melihat data. Angka diturunkan dari rumus teori dengan
+# masukan dari literatur (angin ~6–7 m/s: Utama dkk. 2017; arus pasut selat ~1 m/s:
+# Hatayama dkk. 1996; Ekman JJA selatan Sumbawa: Taufikurahman & Hidayat 2017,
+# 0,72 m2/s pada angin lebih lemah), dan harus disebut "perkiraan teoretis
+# pasca-hasil" di laporan.
 # ---------------------------------------------------------------------------
 PREDIKSI_H3 = {
     "front_jarak_km":   dict(nilai=8.0,  satuan="km",
@@ -89,7 +102,7 @@ PREDIKSI_H3 = {
 
 # Putusan klaim. None = pakai saran otomatis dari process.py.
 # Setelah diskusi kelompok, isi dengan "BENAR", "SALAH", atau "BENAR SEBAGIAN".
-PUTUSAN_KLAIM = None
+PUTUSAN_KLAIM = "BENAR SEBAGIAN"
 
 # Templat ringkasan pemangku kepentingan (<= 300 kata). {nama} diisi otomatis
 # oleh process.py dari hasil hitungan, jadi tidak ada angka yang diketik tangan.
