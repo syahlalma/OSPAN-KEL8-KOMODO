@@ -64,9 +64,9 @@ S_KRITIS_SUMBER = (
     "dikutip dari Sheehan & Berx (2018, Ocean Sci. 14, 225–236, doi:10.5194/os-14-225-2018). "
     "Kriteria asal: Simpson & Hunter (1974, Nature 250, 404–406, doi:10.1038/250404a0); "
     "pembanding 2,2 (Elliott 1979; Zhou dkk. 2008, kisaran 1,8–2,4). Nilai ini dari perairan beriklim sedang, "
-    "belum diuji di tropis; definisi U di sini (dari <|u|^3>) tidak persis amplitudo M2, sehingga nilai kritis "
-    "diperlakukan sebagai kisaran 2,3–3,1, bukan angka pasti. Angka diambil dari kutipan sekunder, bukan dari "
-    "halaman asli; periksa sebelum disitir sebagai kutipan langsung."
+    "belum diuji di tropis; definisi U di sini (dari <|u|^3>) berbeda dari amplitudo M2, sehingga nilai kritis "
+    "diperlakukan sebagai kisaran 2,3–3,1 karena angka pastinya bergantung pada definisi U. Angka diambil dari kutipan sekunder sehingga "
+    "halaman aslinya perlu diperiksa sebelum disitir sebagai kutipan langsung."
 )
 
 KONSTITUEN = {  # periode dalam jam
@@ -107,7 +107,7 @@ PUTUSAN_KLAIM = "BENAR SEBAGIAN"
 # Templat ringkasan pemangku kepentingan (<= 300 kata). {nama} diisi otomatis
 # oleh process.py dari hasil hitungan, jadi tidak ada angka yang diketik tangan.
 RINGKASAN_TEMPLAT = (
-    "Laut di sekitar Komodo punya dua sumber air dingin, bukan cuma satu.\n\n"
+    "Laut di sekitar Komodo memiliki dua sumber air dingin, yaitu arus pasang surut dan angin musim timur.\n\n"
     "Pertama, arus pasang surut. Di Selat Linta dan Selat Sape arusnya sangat deras (sampai sekitar "
     "{u_linta_purnama} m/s saat pasang purnama), sehingga air dingin dari bawah teraduk sampai ke permukaan. "
     "Ini terjadi sepanjang tahun. Bahkan pada musim barat, permukaan selat sekitar {beda_sst_djf} °C lebih dingin "
@@ -116,8 +116,8 @@ RINGKASAN_TEMPLAT = (
     "lalu air dingin yang kaya zat hara naik menggantikannya. Perairan selatan mendingin sekitar "
     "{pendinginan_selatan_jja} °C lebih banyak daripada Laut Flores dan tampak lebih hijau karena plankton tumbuh subur.\n\n"
     "Batas antara air hangat yang jernih dan air dingin yang kehijauan ada sekitar {front_jarak_km} km di utara "
-    "tengah Selat Linta. Batas ini tidak diam. Ia bergeser sekitar {geser_front_km} km mengikuti siklus pasang "
-    "surut dua mingguan, dan paling jelas terlihat pada musim timur.\n\n"
+    "tengah Selat Linta. Batas ini bergeser sekitar {geser_front_km} km mengikuti siklus pasang "
+    "surut dua mingguan dan paling jelas terlihat pada musim timur.\n\n"
     "Saran kami: (1) pilih lokasi selam air hangat dan jernih lebih dari {buffer_km} km di utara tengah Selat Linta; "
     "(2) jangan pasang titik pantau karang tepat di garis batas, pasang sepasang di kedua sisinya; "
     "(3) peringatkan penyelam soal arus deras dan air dingin mendadak di sekitar selat saat pasang purnama."
@@ -132,10 +132,10 @@ RINGKASAN_TEMPLAT_TAK_JELAS = (
     "{pendinginan_selatan_jja} °C lebih banyak daripada Laut Flores dan tampak lebih hijau karena plankton tumbuh subur.\n\n"
     "Peran arus pasang surut belum terlihat jelas di data suhu. Pada musim barat, suhu permukaan Selat Linta hanya sekitar "
     "{beda_sst_djf} °C berbeda dari Laut Flores. Arus di selat mencapai sekitar {u_linta_purnama} m/s saat pasang purnama, "
-    "tetapi model arus yang kami pakai kasar (sekitar 9 km), jadi arus di selat yang sempit kemungkinan terlalu kecil.\n\n"
+    "dan karena model arus yang kami pakai memiliki sel sekitar 9 km, nilainya di selat yang sempit kemungkinan terlalu kecil.\n\n"
     "Batas antara air hangat dan air dingin di data suhu ada sekitar {front_jarak_km} km di utara tengah Selat Linta. "
-    "Geserannya mengikuti siklus pasang surut dua mingguan hanya sekitar {geser_front_km} km, dan hubungannya lemah "
-    "(korelasi {r_front}), jadi kami belum bisa memastikannya.\n\n"
+    "Geserannya mengikuti siklus pasang surut dua mingguan sebesar sekitar {geser_front_km} km dengan hubungan yang lemah "
+    "(korelasi {r_front}), sehingga kepastiannya masih perlu diuji lebih lanjut.\n\n"
     "Saran kami: (1) pilih lokasi selam air hangat dan jernih lebih dari {buffer_km} km di utara tengah Selat Linta; "
     "(2) jangan pasang titik pantau karang tepat di garis batas, pasang sepasang di kedua sisinya; "
     "(3) peringatkan penyelam soal arus deras di sekitar selat saat pasang purnama dan air dingin mendadak pada musim timur."

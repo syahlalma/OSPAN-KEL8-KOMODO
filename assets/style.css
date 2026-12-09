@@ -72,12 +72,12 @@ button,select,input{font:inherit;color:inherit}
 .kartu{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin:0}
 .pilihan.tegak{flex-direction:column;margin-bottom:10px}.pilihan.tegak .btn{width:100%;text-align:left}
 details.opsi.kartu{padding:4px 16px}
-#map{aspect-ratio:.79;height:min(72vh,640px);max-width:100%;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#e9edee}
+#map{width:min(100%,520px);height:520px;max-width:100%;align-self:start;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#e9edee}  /* ukuran sebenarnya diatur oleh app.js */
 .leaflet-container{font:inherit}
 .leaflet-tooltip.nama{background:none;border:0;box-shadow:none;font-weight:700;font-size:13px;color:#111;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff}
 .leaflet-tooltip.nama::before{display:none}
 .legend{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px;font-size:15px;line-height:1.4}
-@media(max-width:800px){.petawrap{grid-template-columns:minmax(0,1fr)}#map{height:auto;width:100%}}
+@media(max-width:760px){.petawrap{grid-template-columns:minmax(0,1fr)}#map{justify-self:center}.legend{font-size:14px}}
 .legend .bar{height:12px;margin:6px 0 3px}
 .legend .ticks,.ticks{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--mute)}
 .legend .baris{display:flex;gap:8px;align-items:center;margin-top:6px}

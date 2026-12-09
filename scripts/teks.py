@@ -24,16 +24,16 @@ def bukti_klaim(M_djf, beda_djf, frac_mix_djf, n_dingin, M_jja, pend_sel, s_krit
                        f"(tidak mendukung upwelling), SST Selat Linta {idn(beda_djf)} °C dibanding Laut Flores.",
                   mudah_judul="Selat tetap dingin walau tidak ada upwelling", mudah_angka=f"{idn(abs(beda_djf))} °C",
                   mudah_teks=f"Pada musim barat (Desember–Februari) angin tidak menaikkan air dingin di pantai selatan. "
-                             f"Tapi permukaan Selat Linta tetap {idn(abs(beda_djf))} °C {b1_arah} daripada Laut Flores.")
+                             f"Permukaan Selat Linta tetap {idn(abs(beda_djf))} °C {b1_arah} daripada Laut Flores.")
     else:
         b1 = dict(judul="Di musim barat suhu selat hampir sama dengan Laut Flores",
                   teks=f"Pada musim barat (DJF), saat transpor Ekman di pantai selatan bernilai {idn(M_djf)} m² s⁻¹ "
-                       f"(tidak mendukung upwelling), SST Selat Linta hanya {idn(beda_djf)} °C dibanding Laut Flores: "
-                       f"tidak ada pendinginan selat yang jelas di data suhu.",
+                       f"(tidak mendukung upwelling), SST Selat Linta berbeda {idn(abs(beda_djf))} °C dari Laut Flores, "
+                       f"sehingga pendinginan khas selat belum terlihat pada data suhu.",
                   mudah_judul="Di musim barat, selat tidak jelas lebih dingin", mudah_angka=f"{idn(abs(beda_djf))} °C",
                   mudah_teks=f"Pada musim barat (Desember–Februari) angin tidak menaikkan air dingin di pantai selatan, "
-                             f"dan permukaan Selat Linta hanya {idn(abs(beda_djf))} °C berbeda dari Laut Flores. "
-                             f"Jadi di data suhu, arus selat belum terlihat sebagai sumber air dingin tersendiri.")
+                             f"dan permukaan Selat Linta hanya berbeda {idn(abs(beda_djf))} °C dari Laut Flores, "
+                             f"sehingga arus selat belum terlihat sebagai sumber air dingin tersendiri pada data suhu.")
     b1.update(nilai=round(beda_djf, 2), satuan="°C", tautan=dict(panel="peta", layer="sst_DJF"))
 
     if n_dingin > 0:
@@ -52,11 +52,11 @@ def bukti_klaim(M_djf, beda_djf, frac_mix_djf, n_dingin, M_jja, pend_sel, s_krit
                              "daripada Laut Flores, jadi tidak ada air dingin yang bisa dikaitkan dengan arus yang mengaduk laut.")
     b2.update(nilai=round(frac_mix_djf * 100, 0), satuan="%", tautan=dict(panel="peta", layer="S_mean"))
 
-    b3 = dict(judul="Upwelling nyata, tetapi hanya di selatan dan musiman",
+    b3 = dict(judul="Upwelling nyata di selatan pada musim timur",
               teks=f"Transpor Ekman menjauhi pantai selatan rata-rata {idn(M_jja)} m² s⁻¹ pada musim timur; perairan selatan "
                    f"mendingin {idn(pend_sel)} °C lebih banyak daripada Laut Flores.",
               nilai=round(M_jja, 2), satuan="m² s⁻¹", tautan=dict(panel="grafik", chart="chart-ekman"),
-              mudah_judul="Upwelling memang ada, tapi hanya musiman", mudah_angka=f"{idn(pend_sel)} °C",
+              mudah_judul="Upwelling muncul musiman di selatan", mudah_angka=f"{idn(pend_sel)} °C",
               mudah_teks=f"Pada musim timur (Juni–Agustus), angin mendorong air permukaan menjauhi pantai selatan. "
                          f"Perairan di sana mendingin {idn(pend_sel)} °C lebih banyak daripada Laut Flores.")
     return [b1, b2, b3]
@@ -66,7 +66,7 @@ def catatan_front(ft, rasio_u3=None):
     c = f"Transek {ft['nama']}, isobat ±{ft['isobat_m']} m"
     if ft["jarak_rata"] is not None and ft["jarak_rata"] < 0.5:
         c += (". Front teori jatuh di ujung selat (0 km): pada rata-rata, grid arus model (±9 km) memberi S di atas S_krit "
-              "di titik awal transek. Arus selat di model kemungkinan terlalu kecil, jadi ini bukan bukti bahwa front tidak ada")
+              "di titik awal transek. Arus selat di model kemungkinan terlalu kecil, sehingga letak front ini perlu dibaca bersama front dari data suhu")
     return c
 
 

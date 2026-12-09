@@ -201,10 +201,27 @@ function mapInit() {
   /* batas peta = batas data; bentuk kotak peta mengikuti rasio data (lihat style.css), jadi tidak ada ruang abu-abu */
   const h0 = G.res / 2, dataBounds = L_.latLngBounds([[G.lat[0] - h0, G.lon[0] - h0], [G.lat[G.lat.length - 1] + h0, G.lon[G.lon.length - 1] + h0]]);
   const pa = L_.CRS.EPSG3857.project(dataBounds.getSouthWest()), pb = L_.CRS.EPSG3857.project(dataBounds.getNorthEast());
-  $('#map').style.aspectRatio = String((pb.x - pa.x) / (pb.y - pa.y));
+  const rasio = (pb.x - pa.x) / (pb.y - pa.y);
+  /* ukuran peta dihitung dari lebar tersedia: di layar lebar peta di kiri dan panel di kanan, di HP/tablet peta selebar layar dan panel di bawahnya */
+  const ukuran = () => {
+    const el = $('#map'), W = el.parentElement.clientWidth || document.documentElement.clientWidth, vh = window.innerHeight;
+    let w, h;
+    if (W < 760) { w = W; h = w / rasio; if (h > vh * .85) { h = vh * .85; w = h * rasio; } }
+    else { h = Math.min(vh * .78, 680); w = h * rasio; if (w > W - 296) { w = W - 296; h = w / rasio; } }
+    el.style.width = Math.floor(w) + 'px'; el.style.height = Math.floor(h) + 'px';
+  };
+  ukuran();
   map = L_.map('map', {zoomSnap: 0, zoomDelta: .5, scrollWheelZoom: false, maxBoundsViscosity: 1}).fitBounds(dataBounds, {animate: false});
   map.setMinZoom(map.getZoom()); map.setMaxBounds(dataBounds.pad(0.001));
-  window.addEventListener('resize', () => { map.invalidateSize(); map.setMinZoom(0); map.fitBounds(dataBounds, {animate: false}); map.setMinZoom(map.getZoom()); });
+  const refit = () => { ukuran(); map.invalidateSize(); map.setMinZoom(0); map.fitBounds(dataBounds, {animate: false}); map.setMinZoom(map.getZoom()); };
+  let tmr; window.addEventListener('resize', () => { clearTimeout(tmr); tmr = setTimeout(refit, 120); });
+  window.addEventListener('orientationchange', () => setTimeout(refit, 300));
+  window.addEventListener('load', refit);
+  /* layar sentuh: geser halaman tetap bisa dilakukan di atas peta; peta baru bisa digeser setelah diperbesar dengan tombol + */
+  if (matchMedia('(pointer: coarse)').matches) {
+    map.touchZoom.disable(); map.dragging.disable();
+    map.on('zoomend', () => { map.getZoom() > map.getMinZoom() + .01 ? map.dragging.enable() : map.dragging.disable(); });
+  }
   map.attributionControl.setPrefix('Leaflet · daratan dari data kedalaman');
   map.createPane('land').style.zIndex = 420; map.createPane('lines').style.zIndex = 450;
   LG.land = L_.layerGroup().addTo(map);
@@ -415,7 +432,7 @@ function tables() {
 }
 
 /* ------------------------------------------------------------------ klaim */
-const PUTUSAN = {'BENAR': 'Benar.', 'SALAH': 'Salah.', 'BENAR SEBAGIAN': 'Benar sebagian. Sumbernya bukan cuma itu.'};
+const PUTUSAN = {'BENAR': 'Benar.', 'SALAH': 'Salah.', 'BENAR SEBAGIAN': 'Benar sebagian: air dingin di selatan Komodo terutama berasal dari upwelling musim timur, dan arus pasang surut masih mungkin ikut berperan.'};
 function claim() {
   const K = AN.klaim;
   $('#klaimteks').textContent = '“' + K.teks + '”';
