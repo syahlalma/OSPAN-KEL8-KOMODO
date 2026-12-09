@@ -142,11 +142,11 @@ RINGKASAN_TEMPLAT_TAK_JELAS = (
 
 # Peran tim (panel 8)
 TIM = [
-    ("P1", "Regina Widya Dhana Ganijan (12924005)", "Pasut & Mixing (h/U³, front Simpson–Hunter, zonasi)"),
-    ("P2", "Ilda Meisa Putri (12924023)", "SST & Klorofil (MUR, deteksi front, uji purnama–perbani)"),
-    ("P3", "Muhammad Wildan Ramadhan (12924056)", "Upwelling & Atmosfer–Laut (ERA5, GLORYS, Ekman, φ, uji klaim)"),
-    ("P4", "Syahla Alma Huwaida Batubara (12924038)", "Dashboard, Repo & Reprodusibilitas"),
-    ("P5", "Daffa Khoiri Tawakal (12924045)", "Sintesis & Dokumen (proposal, prediksi vs hasil, H8, ringkasan teknis)"),
+    ("P1", "Regina Widya Dhana Ganijan (12924005)", "Pasut dan pencampuran: kriteria h/U³, front Simpson–Hunter, zonasi, validasi arus SMOC; menulis bab metode dan hasil pasut"),
+    ("P2", "Ilda Meisa Putri (12924023)", "SST dan klorofil: deteksi front MUR, uji purnama–perbani, hubungan front dengan klorofil; menulis bab hasil dan pembahasan SST"),
+    ("P3", "Muhammad Wildan Ramadhan (12924056)", "Upwelling dan interaksi atmosfer–laut: angin ERA5, transpor Ekman, GLORYS (N², φ, radius deformasi), uji klaim; menulis bab pembahasan upwelling"),
+    ("P4", "Syahla Alma Huwaida Batubara (12924038)", "Pengolahan data dan dashboard: alur unduh–olah di Colab, repositori dan reprodusibilitas, uji sensitivitas S_krit, integrasi hasil keempat modul ke dashboard"),
+    ("P5", "Daffa Khoiri Tawakal (12924045)", "Sintesis dan studi pustaka: analisis spektral dan korelasi lag (B4), perkiraan teoretis vs hasil, keterbatasan model dan rencana pengukuran lapangan (B5), pemeriksaan satuan dan orde besaran antarmodul, skenario H8, sitasi dan ringkasan teknis"),
 ]
 
 # Inventaris dataset (panel 8). versi & tgl_unduh diisi skrip unduh ke data_raw/*.meta.json
