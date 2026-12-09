@@ -65,8 +65,7 @@ S_KRITIS_SUMBER = (
     "Kriteria asal: Simpson & Hunter (1974, Nature 250, 404–406, doi:10.1038/250404a0); "
     "pembanding 2,2 (Elliott 1979; Zhou dkk. 2008, kisaran 1,8–2,4). Nilai ini dari perairan beriklim sedang, "
     "belum diuji di tropis; definisi U di sini (dari <|u|^3>) berbeda dari amplitudo M2, sehingga nilai kritis "
-    "diperlakukan sebagai kisaran 2,3–3,1 karena angka pastinya bergantung pada definisi U. Angka diambil dari kutipan sekunder sehingga "
-    "halaman aslinya perlu diperiksa sebelum disitir sebagai kutipan langsung."
+    "diperlakukan sebagai kisaran 2,3–3,1 karena angka pastinya bergantung pada definisi U. Angka diambil dari kutipan sekunder."
 )
 
 KONSTITUEN = {  # periode dalam jam
