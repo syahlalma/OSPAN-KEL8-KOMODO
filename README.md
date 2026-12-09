@@ -12,7 +12,7 @@ scripts/make_demo_raw.py   data mentah SINTETIS untuk menguji pipeline (mode dem
 scripts/process.py         QC -> B3 -> B4 -> data/*.json
 data_raw/                  data mentah (TIDAK di-commit, lihat .gitignore)
 data/                      data turunan kecil yang dibaca dashboard (di-commit)
-index.html, assets/        dashboard 8 panel
+index.html, assets/        dashboard dua lapis: versi mudah di depan, "Detail ilmiah" dilipat
 ```
 
 ## Menjalankan
@@ -20,12 +20,13 @@ index.html, assets/        dashboard 8 panel
 conda env create -f environment.yml && conda activate ospan-komodo
 # A. uji cepat dengan data sintetis
 python scripts/make_demo_raw.py && python scripts/process.py
-# B. data asli (urutan bebas, lalu olah)
-python scripts/prepare_bathy.py path/ke/BATNAS_atau_GEBCO
-python scripts/download_tide_constants.py     # perlu berkas TPXO9/FES di ~/tide_models
+# B. data asli (urutan bebas, lalu olah). Cara termudah: Google Colab, lihat colab/PANDUAN_COLAB.md
+python scripts/cek_ketersediaan.py            # rentang waktu dataset Copernicus vs PERIODE
+python scripts/prepare_bathy.py               # GEBCO_2026 otomatis (atau: prepare_bathy.py path/ke/berkas)
+python scripts/download_tide_smoc.py          # D2 SMOC (Copernicus Marine)
 python scripts/download_mur.py
-python scripts/download_cmems.py              # perlu `copernicusmarine login`
-python scripts/download_era5.py               # perlu ~/.cdsapirc
+python scripts/download_cmems.py              # perlu `copernicusmarine login` atau variabel lingkungan
+python scripts/download_era5.py               # perlu ~/.cdsapirc atau CDSAPI_URL/CDSAPI_KEY
 python scripts/process.py
 # lihat dashboard
 python -m http.server 8000   # buka http://localhost:8000

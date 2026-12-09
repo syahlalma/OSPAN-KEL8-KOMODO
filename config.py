@@ -16,13 +16,13 @@ MODE = "demo"
 
 KELOMPOK = "Kelompok 8"
 JUDUL = "Komodo: di mana batas air hangat dan air dingin?"
-REPO_URL = "https://github.com/USERNAME/ospan-kel8-komodo"   # ganti
+REPO_URL = "https://github.com/syahlalma/OSPAN-KEL8-KOMODO"
 
 # Domain kasus (kartu kasus) dan domain unduh (sedikit lebih luas)
 DOMAIN = dict(lon_min=119.2, lon_max=120.0, lat_min=-9.0, lat_max=-8.0)
 DOMAIN_UNDUH = dict(lon_min=118.9, lon_max=120.3, lat_min=-11.0, lat_max=-7.8)
 GRID_RES = 0.02          # derajat, grid kerja bersama
-PERIODE = ("2021-01-01", "2023-12-31")
+PERIODE = ("2023-01-01", "2025-12-31")
 
 # Titik virtual (bujur, lintang) dan transek (awal -> akhir, menjauhi selat)
 TITIK = {
@@ -94,41 +94,62 @@ PUTUSAN_KLAIM = None
 # Templat ringkasan pemangku kepentingan (<= 300 kata). {nama} diisi otomatis
 # oleh process.py dari hasil hitungan, jadi tidak ada angka yang diketik tangan.
 RINGKASAN_TEMPLAT = (
-    "Perairan Komodo punya dua sumber air dingin, bukan satu. "
-    "Yang pertama bekerja sepanjang tahun: arus pasang surut di Selat Linta dan Selat Sape "
-    "sangat kuat (hingga sekitar {u_linta_purnama} m/s saat purnama) sehingga mengaduk air dari dasar ke permukaan. "
-    "Akibatnya permukaan di selat lebih dingin sekitar {beda_sst_djf} °C daripada Laut Flores, bahkan pada musim barat. "
-    "Yang kedua musiman: pada musim timur (Juni–Agustus) angin tenggara mendorong air permukaan menjauhi pantai selatan "
-    "dan air dingin kaya hara naik, sehingga perairan selatan mendingin sekitar {pendinginan_selatan_jja} °C dan menghijau.\n\n"
-    "Batas air hangat-jernih dan air dingin-hijau berada sekitar {front_jarak_km} km dari poros Selat Linta ke arah utara. "
-    "Batas ini tidak diam: ia bergeser sekitar {geser_front_km} km mengikuti siklus purnama–perbani (dua mingguan) "
-    "dan lebih tajam pada musim timur.\n\n"
-    "Rekomendasi: (1) tempatkan lokasi selam air hangat-jernih di utara garis batas, lebih dari {buffer_km} km dari poros Selat Linta; "
-    "(2) jangan menaruh titik pantau karang tetap tepat di garis batas, tetapi pasang pasangan titik di kedua sisinya; "
-    "(3) beri peringatan arus kuat dan air dingin mendadak bagi penyelam di sekitar selat saat purnama."
+    "Laut di sekitar Komodo punya dua sumber air dingin, bukan cuma satu.\n\n"
+    "Pertama, arus pasang surut. Di Selat Linta dan Selat Sape arusnya sangat deras (sampai sekitar "
+    "{u_linta_purnama} m/s saat pasang purnama), sehingga air dingin dari bawah teraduk sampai ke permukaan. "
+    "Ini terjadi sepanjang tahun. Bahkan pada musim barat, permukaan selat sekitar {beda_sst_djf} °C lebih dingin "
+    "daripada Laut Flores.\n\n"
+    "Kedua, angin musim timur (Juni–Agustus). Angin dari tenggara mendorong air permukaan menjauhi pantai selatan, "
+    "lalu air dingin yang kaya zat hara naik menggantikannya. Perairan selatan mendingin sekitar "
+    "{pendinginan_selatan_jja} °C lebih banyak daripada Laut Flores dan tampak lebih hijau karena plankton tumbuh subur.\n\n"
+    "Batas antara air hangat yang jernih dan air dingin yang kehijauan ada sekitar {front_jarak_km} km di utara "
+    "tengah Selat Linta. Batas ini tidak diam. Ia bergeser sekitar {geser_front_km} km mengikuti siklus pasang "
+    "surut dua mingguan, dan paling jelas terlihat pada musim timur.\n\n"
+    "Saran kami: (1) pilih lokasi selam air hangat dan jernih lebih dari {buffer_km} km di utara tengah Selat Linta; "
+    "(2) jangan pasang titik pantau karang tepat di garis batas, pasang sepasang di kedua sisinya; "
+    "(3) peringatkan penyelam soal arus deras dan air dingin mendadak di sekitar selat saat pasang purnama."
+)
+
+# Versi bila SST Selat Linta di musim barat TIDAK jelas lebih dingin dari Laut Flores
+# (dipilih otomatis oleh scripts/teks.py; tidak ada klaim "selat lebih dingin").
+RINGKASAN_TEMPLAT_TAK_JELAS = (
+    "Air dingin di sekitar Komodo punya dua kemungkinan sumber: angin musim timur dan arus pasang surut yang deras di selat.\n\n"
+    "Yang paling jelas di data adalah angin musim timur (Juni–Agustus). Angin dari tenggara mendorong air permukaan "
+    "menjauhi pantai selatan, lalu air dingin yang kaya zat hara naik menggantikannya. Perairan selatan mendingin sekitar "
+    "{pendinginan_selatan_jja} °C lebih banyak daripada Laut Flores dan tampak lebih hijau karena plankton tumbuh subur.\n\n"
+    "Peran arus pasang surut belum terlihat jelas di data suhu. Pada musim barat, suhu permukaan Selat Linta hanya sekitar "
+    "{beda_sst_djf} °C berbeda dari Laut Flores. Arus di selat mencapai sekitar {u_linta_purnama} m/s saat pasang purnama, "
+    "tetapi model arus yang kami pakai kasar (sekitar 9 km), jadi arus di selat yang sempit kemungkinan terlalu kecil.\n\n"
+    "Batas antara air hangat dan air dingin di data suhu ada sekitar {front_jarak_km} km di utara tengah Selat Linta. "
+    "Geserannya mengikuti siklus pasang surut dua mingguan hanya sekitar {geser_front_km} km, dan hubungannya lemah "
+    "(korelasi {r_front}), jadi kami belum bisa memastikannya.\n\n"
+    "Saran kami: (1) pilih lokasi selam air hangat dan jernih lebih dari {buffer_km} km di utara tengah Selat Linta; "
+    "(2) jangan pasang titik pantau karang tepat di garis batas, pasang sepasang di kedua sisinya; "
+    "(3) peringatkan penyelam soal arus deras di sekitar selat saat pasang purnama dan air dingin mendadak pada musim timur."
 )
 
 # Peran tim (panel 8)
 TIM = [
-    ("P1", "Anggota 1", "Koordinator · Pasut & Mixing (h/U³, front Simpson–Hunter, zonasi)"),
-    ("P2", "Anggota 2", "SST & Klorofil (MUR, deteksi front, uji purnama–perbani)"),
-    ("P3", "Anggota 3", "Upwelling & Atmosfer–Laut (ERA5, GLORYS, Ekman, φ, uji klaim)"),
-    ("P4", "Anggota 4", "Dashboard, Repo & Reprodusibilitas"),
-    ("P5", "Anggota 5", "Sintesis & Dokumen (proposal, prediksi vs hasil, H8, ringkasan teknis)"),
+    ("P1", "Regina Widya Dhana Ganijan (12924005)", "Pasut & Mixing (h/U³, front Simpson–Hunter, zonasi)"),
+    ("P2", "Ilda Meisa Putri (12924023)", "SST & Klorofil (MUR, deteksi front, uji purnama–perbani)"),
+    ("P3", "Muhammad Wildan Ramadhan (12924056)", "Upwelling & Atmosfer–Laut (ERA5, GLORYS, Ekman, φ, uji klaim)"),
+    ("P4", "Syahla Alma Huwaida Batubara (12924038)", "Dashboard, Repo & Reprodusibilitas"),
+    ("P5", "Daffa Khoiri Tawakal (12924045)", "Sintesis & Dokumen (proposal, prediksi vs hasil, H8, ringkasan teknis)"),
 ]
 
 # Inventaris dataset (panel 8). versi & tgl_unduh diisi skrip unduh ke data_raw/*.meta.json
 DATASET = [
-    dict(kode="D2", nama="Arus pasut model", produk="TPXO9-atlas v5 (atau FES2014) via pyTMD",
-         berkas="data_raw/tide_constants.nc", skrip="scripts/download_tide_constants.py"),
+    dict(kode="D2", nama="Arus pasut model",
+         produk="CMEMS GLOBAL_ANALYSISFORECAST_PHY_001_024, SMOC cmems_mod_glo_phy_anfc_merged-uv_PT1H-i (utide, vtide; 1/12°, per jam, permukaan)",
+         berkas="data_raw/tide_constants.nc", skrip="scripts/download_tide_smoc.py"),
     dict(kode="D4", nama="SST harian", produk="NASA JPL MUR L4 (MUR-JPL-L4-GLOB-v4.1)",
          berkas="data_raw/sst_mur.nc", skrip="scripts/download_mur.py"),
     dict(kode="D5", nama="Klorofil-a", produk="CMEMS OCEANCOLOUR_GLO_BGC_L4_MY_009_104",
          berkas="data_raw/chl.nc", skrip="scripts/download_cmems.py"),
-    dict(kode="D6", nama="Reanalisis laut 3D", produk="CMEMS GLOBAL_MULTIYEAR_PHY_001_030 (GLORYS12)",
+    dict(kode="D6", nama="Reanalisis laut 3D", produk="CMEMS GLOBAL_MULTIYEAR_PHY_001_030 (GLORYS12, my + myint bulanan)",
          berkas="data_raw/glorys.nc", skrip="scripts/download_cmems.py"),
     dict(kode="D7", nama="Angin 10 m", produk="ERA5 reanalysis-era5-single-levels",
          berkas="data_raw/era5.nc", skrip="scripts/download_era5.py"),
-    dict(kode="D8", nama="Batimetri", produk="BATNAS (BIG) atau GEBCO grid",
+    dict(kode="D8", nama="Batimetri", produk="GEBCO_2026 Grid (15 detik busur, ice surface elevation)",
          berkas="data_raw/bathy.nc", skrip="scripts/prepare_bathy.py"),
 ]
