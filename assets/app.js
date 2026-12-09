@@ -120,7 +120,7 @@ function layerRange(k) {
   return range(VARS[cur.v].time.map(t => t[0]));
 }
 function draw() {
-  const L = G.layers[cur.k], ny = G.lat.length, nx = G.lon.length, s = 8;
+  const L = G.layers[cur.k], ny = G.lat.length, nx = G.lon.length, s = 12;
   const cv = document.createElement('canvas'); cv.width = nx * s; cv.height = ny * s; const ctx = cv.getContext('2d');
   const [lo, hi] = L.cmap === 'kategori' ? [0, 1] : layerRange(cur.k);
   // isi sel darat dengan tetangga laut terdekat (2 langkah) agar tidak ada celah di bawah poligon darat
@@ -129,12 +129,26 @@ function draw() {
     for (let i = 0; i < ny; i++) for (let j = 0; j < nx; j++) if (W[i][j] === null) {
       for (const [di, dj] of [[0,1],[1,0],[0,-1],[-1,0]]) { const a = V[i + di]?.[j + dj]; if (a !== null && a !== undefined) { W[i][j] = a; break; } } }
     V = W; }
-  for (let i = 0; i < ny; i++) for (let j = 0; j < nx; j++) {
-    const v = V[i][j]; let c;
-    if (v === null) continue; else if (L.cmap === 'kategori') c = ZC[v] || '#888';
-    else { const [r, g, b] = ramp(CM[L.cmap], (v - lo) / (hi - lo)); c = `rgb(${r},${g},${b})`; }
-    ctx.fillStyle = c; ctx.fillRect(j * s, (ny - 1 - i) * s, s, s);
+  /* gambar per piksel: nilai kontinu diinterpolasi bilinear agar halus; zonasi (kategori) tetap per sel */
+  const img = ctx.createImageData(nx * s, ny * s), kat = L.cmap === 'kategori';
+  for (let py = 0; py < ny * s; py++) for (let px = 0; px < nx * s; px++) {
+    const fj = px / s - .5, fi = ny - 1 - (py / s - .5);
+    let rgb;
+    if (kat) {
+      const v = V[Math.min(ny - 1, Math.max(0, Math.round(fi)))][Math.min(nx - 1, Math.max(0, Math.round(fj)))];
+      if (v === null) continue; rgb = hex(ZC[v] || '#888888');
+    } else {
+      const i0 = Math.max(0, Math.min(ny - 2, Math.floor(fi))), j0 = Math.max(0, Math.min(nx - 2, Math.floor(fj)));
+      const ti = Math.min(1, Math.max(0, fi - i0)), tj = Math.min(1, Math.max(0, fj - j0));
+      let sw = 0, sv = 0;
+      for (const [di, dj, w] of [[0, 0, (1 - ti) * (1 - tj)], [0, 1, (1 - ti) * tj], [1, 0, ti * (1 - tj)], [1, 1, ti * tj]]) {
+        const a = V[i0 + di][j0 + dj]; if (a !== null && w > 0) { sw += w; sv += w * a; } }
+      if (sw === 0) continue;
+      rgb = ramp(CM[L.cmap], Math.min(1, Math.max(0, (sv / sw - lo) / (hi - lo))));
+    }
+    const o = (py * nx * s + px) * 4; img.data[o] = rgb[0]; img.data[o + 1] = rgb[1]; img.data[o + 2] = rgb[2]; img.data[o + 3] = 255;
   }
+  ctx.putImageData(img, 0, 0);
   const h = G.res / 2, bnd = [[G.lat[0] - h, G.lon[0] - h], [G.lat[ny - 1] + h, G.lon[nx - 1] + h]];
   if (overlay) map.removeLayer(overlay);
   overlay = L_.imageOverlay(cv.toDataURL(), bnd, {opacity: 1}).addTo(map); overlay.bringToBack();
@@ -175,8 +189,13 @@ function drawFronts() {
 }
 function mapInit() {
   L_ = window.L;
-  const d = M.domain;
-  map = L_.map('map', {zoomSnap: .25, scrollWheelZoom: false}).fitBounds([[d.lat_min + .15, d.lon_min], [d.lat_max - .12, d.lon_max]]);  /* fokus ke selat; bisa diperkecil */
+  /* batas peta = batas data; bentuk kotak peta mengikuti rasio data (lihat style.css), jadi tidak ada ruang abu-abu */
+  const h0 = G.res / 2, dataBounds = L_.latLngBounds([[G.lat[0] - h0, G.lon[0] - h0], [G.lat[G.lat.length - 1] + h0, G.lon[G.lon.length - 1] + h0]]);
+  const pa = L_.CRS.EPSG3857.project(dataBounds.getSouthWest()), pb = L_.CRS.EPSG3857.project(dataBounds.getNorthEast());
+  $('#map').style.aspectRatio = String((pb.x - pa.x) / (pb.y - pa.y));
+  map = L_.map('map', {zoomSnap: 0, zoomDelta: .5, scrollWheelZoom: false, maxBoundsViscosity: 1}).fitBounds(dataBounds, {animate: false});
+  map.setMinZoom(map.getZoom()); map.setMaxBounds(dataBounds.pad(0.001));
+  window.addEventListener('resize', () => { map.invalidateSize(); map.setMinZoom(0); map.fitBounds(dataBounds, {animate: false}); map.setMinZoom(map.getZoom()); });
   map.attributionControl.setPrefix('Leaflet · daratan dari data kedalaman');
   map.createPane('land').style.zIndex = 420; map.createPane('lines').style.zIndex = 450;
   LG.land = L_.layerGroup().addTo(map);
