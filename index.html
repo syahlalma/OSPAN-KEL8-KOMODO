@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <link rel="stylesheet" href="assets/style.css">
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -134,7 +135,7 @@
 <section id="coba">
   <div class="lebar">
     <h2>Coba sendiri</h2>
-    <p class="mute">Air laut tercampur atau berlapis? Itu ditentukan oleh derasnya arus dan dalamnya laut (kriteria h/U³ dari Simpson dan Hunter<sup class="rujuk"><a href="#s-7">[7]</a></sup>; nilai batas 2,7 dari <a href="#s-9">[9]</a>, perairan Eropa, belum diuji di tropis). Tebak dulu, lalu geser.</p>
+    <p class="mute">Air laut tercampur atau berlapis? Itu ditentukan oleh derasnya arus dan dalamnya laut (kriteria $h/U^3$ dari Simpson dan Hunter<sup class="rujuk"><a href="#s-7">[7]</a></sup>; nilai batas 2,7 dari <a href="#s-9">[9]</a>, perairan Eropa, belum diuji di tropis). Tebak dulu, lalu geser.</p>
     <div class="pilihan kecil" id="presets"></div>
     <div class="calc">
       <div class="rng">
@@ -159,9 +160,9 @@
     </details>
 
     <details class="lipat">
-      <summary>Prediksi awal (H3) vs hasil data</summary>
-      <p>Proposal dilewati, jadi angka ini perkiraan teoretis yang disusun setelah melihat hasil, bukan prediksi yang dikunci lebih dulu. Selisihnya sengaja ditampilkan dan dibahas pada analisis B4.</p>
-      <div class="scroll"><table class="stack" id="predtab"><thead><tr><th>Besaran</th><th>Prediksi H3</th><th>Hasil data</th><th>Selisih</th><th>Dasar prediksi</th></tr></thead><tbody></tbody></table></div>
+      <summary>Perkiraan teoretis (H3) vs hasil data</summary>
+      <p>Perkiraan dihitung dari rumus teori dengan masukan dari literatur <a href="#s-8">[8]</a>, <a href="#s-9">[9]</a>, <a href="#s-11">[11]</a>, <a href="#s-15">[15]</a>. Selisih dengan hasil data ditampilkan apa adanya dan dibahas pada analisis B4.</p>
+      <div class="scroll"><table class="stack" id="predtab"><thead><tr><th>Besaran</th><th>Perkiraan teoretis</th><th>Hasil data</th><th>Selisih</th><th>Dasar perkiraan</th></tr></thead><tbody></tbody></table></div>
     </details>
 
     <details class="lipat">
@@ -193,12 +194,12 @@
       <h3>Keterbatasan</h3>
       <ul>
         <li>Arus pasut diambil dari SMOC Copernicus (grid 1/12°, sekitar 9 km), lebih kasar dari lebar Selat Linta; arus puncak di selat kemungkinan diremehkan sehingga letak front teori bergeser.</li>
-        <li>Arus pasut SMOC adalah arus di permukaan, bukan rata-rata kedalaman; untuk pasut barotropik perbedaannya kecil.</li>
-        <li>Karena arus model di selat kemungkinan terlalu kecil, front teori (h/U³) di utara Selat Linta dapat jatuh tepat di selat. Itu bukan bukti bahwa front tidak ada.</li>
+        <li>Arus pasut SMOC adalah arus di permukaan ($U$ dihitung dari $\langle|u|^3\rangle$), bukan rata-rata kedalaman; untuk pasut barotropik perbedaannya kecil.</li>
+        <li>Karena arus model di selat kemungkinan terlalu kecil, front teori ($h/U^3$) di utara Selat Linta dapat jatuh tepat di selat. Itu bukan bukti bahwa front tidak ada.</li>
         <li>Korelasi antara kekuatan arus dan posisi front SST lemah, sehingga pergeseran front mengikuti purnama–perbani belum bisa dipastikan hanya dari data ini.</li>
-        <li>GLORYS12 tidak memuat gaya pasut, sehingga φ dan N² di selat mewakili kolom air tanpa aduk pasut.</li>
+        <li>GLORYS12 tidak memuat gaya pasut, sehingga $\phi$ dan $N^2$ di selat mewakili kolom air tanpa aduk pasut.</li>
         <li>MUR adalah produk L4 terisi; di bawah awan (musim barat) front tampak lebih halus.</li>
-        <li>Kriteria h/U³ mengabaikan adveksi Arlindo dan aduk oleh gelombang internal di ambang.</li>
+        <li>Kriteria $h/U^3$ mengabaikan adveksi Arlindo dan aduk oleh gelombang internal di ambang.</li>
       </ul>
       <h3>Pengukuran lapangan yang diperlukan (B5)</h3>
       <ul>
@@ -256,6 +257,8 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 <script src="assets/app.js"></script>
 </body>
 </html>

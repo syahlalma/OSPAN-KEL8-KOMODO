@@ -60,10 +60,18 @@ Promise.all(files.map(f => fetch('data/' + f).then(r => { if (!r.ok) throw new E
   .then(d => { [M, G, F, EK, SE, SP, AN, CA, SU, H8] = d; DEMO = M.mode === 'demo'; init(); })
   .catch(e => { const b = $('#demo'); b.hidden = false; b.textContent = `Data gagal dimuat (${e.message}). Buka halaman ini lewat server lokal, lihat README.`; });
 
+/* persamaan ditulis dengan tanda $...$ (LaTeX) dan digambar oleh KaTeX */
+function renderMath() {
+  if (!window.renderMathInElement) return;
+  window.renderMathInElement(document.body, {delimiters: [{left: '$', right: '$', display: false}],
+    ignoredTags: ['script', 'style', 'textarea', 'pre', 'code', 'option'], throwOnError: false});
+}
+window.addEventListener('load', renderMath);
 function init() {
   if (DEMO) { const b = $('#demo'); b.hidden = false; b.innerHTML = '<b>Data contoh:</b> angka di halaman ini masih buatan untuk uji coba, belum hasil penelitian.'; }
   $('#repo').href = M.repo;
   jawaban(); mapInit(); ceritaInit(); claim(); calcInit(); tables(); h8(); metode(); detailGrafik();
+  renderMath();
 }
 
 /* ------------------------------------------------------------------ jawaban */
@@ -402,7 +410,7 @@ const rapikan = s => String(s).replace(/\(ISI:.*\)\)/, '(sumber rujukan belum di
 function tables() {
   $('#predtab tbody').innerHTML = AN.prediksi_vs_hasil.map(p => `<tr><td>${esc(p.besaran)}</td><td class="n">${fmt(p.prediksi, 3)} ${esc(p.satuan)}</td><td class="n"><b>${fmt(p.hasil, 3)}</b> ${esc(p.satuan)}</td>
     <td class="n">${p.selisih === null ? '–' : (p.selisih > 0 ? '+' : '') + fmt(p.selisih, 2)}${p.selisih_persen === null ? '' : ` (${p.selisih_persen > 0 ? '+' : ''}${fmt(p.selisih_persen, 0)}%)`}</td><td>${esc(p.dasar)}</td></tr>`).join('');
-  $('#b3tab tbody').innerHTML = AN.b3.map(b => `<tr><td><b>${esc(b.kode)}</b><br><span class="mute">${esc(b.topik)}</span></td><td>${esc(b.judul)}</td><td><code>${esc(b.rumus)}</code></td>
+  $('#b3tab tbody').innerHTML = AN.b3.map(b => `<tr><td><b>${esc(b.kode)}</b><br><span class="mute">${esc(b.topik)}</span></td><td>${esc(b.judul)}</td><td class="rumus">${esc(b.rumus)}</td>
     <td>${esc(rapikan(b.masukan))}</td><td><b>${fmt(b.hasil, 3)}</b> ${esc(b.satuan)}<br><span class="mute">${esc(b.catatan)}</span></td></tr>`).join('');
 }
 

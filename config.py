@@ -89,15 +89,15 @@ NAMA_MUSIM = {"DJF": "Musim barat (DJF)", "MAM": "Peralihan I (MAM)",
 # ---------------------------------------------------------------------------
 PREDIKSI_H3 = {
     "front_jarak_km":   dict(nilai=8.0,  satuan="km",
-                             dasar="Kontur S kritis dari U pasut tipikal 1,0 m/s di selat dan batimetri (P1, T11)"),
+                             dasar="Kontur $S_{krit}$ dari $U$ pasut tipikal 1,0 m/s di selat dan batimetri (P1, T11)"),
     "geser_front_km":   dict(nilai=3.0,  satuan="km",
-                             dasar="Rasio ((U_M2+U_S2)/(U_M2-U_S2))^3 diterapkan ke kemiringan dasar (P1, T12)"),
+                             dasar="Rasio $\left(\frac{U_{M2}+U_{S2}}{U_{M2}-U_{S2}}\right)^3$ diterapkan ke kemiringan dasar (P1, T12)"),
     "ekman_jja":        dict(nilai=3.4,  satuan="m² s⁻¹",
-                             dasar="Angin tenggara 7 m/s, f di 8,7° LS (P3, T13)"),
+                             dasar="Angin tenggara 7 m/s, $f$ di 8,7° LS (P3, T13)"),
     "grad_sst_jja":     dict(nilai=0.15, satuan="°C km⁻¹",
-                             dasar="Beda SST ~1,5 °C melintasi front selebar ~10 km (P2)"),
+                             dasar="Beda SST ≈ 1,5 °C melintasi front selebar ≈ 10 km (P2)"),
     "radius_R":         dict(nilai=110., satuan="km",
-                             dasar="c1 = 2,5 m/s, f di 8,7° LS (P3, T13)"),
+                             dasar="$c_1 = 2{,}5$ m/s, $f$ di 8,7° LS (P3, T13)"),
 }
 
 # Putusan klaim. None = pakai saran otomatis dari process.py.
