@@ -79,7 +79,11 @@ function jawaban() {
   const nilai = i => SU.kartu[i].nilai;
   $('#angka').innerHTML = [[nilai(1), 'jarak batas di utara Selat Linta'], [nilai(2), 'jauhnya batas bergeser tiap siklus 2 minggu'], [nilai(3), 'dorongan angin ke laut lepas di musim timur (transpor Ekman)']]
     .map(([v, l]) => `<div><dt>${esc(l)}</dt><dd>${esc(v)}</dd></div>`).join('');
-  $('#ringkasan').innerHTML = '<h2>Penjelasan singkat</h2>' + SU.teks.split('\n\n').map(p => `<p>${esc(p)}</p>`).join('');
+  $('#ringkasan').innerHTML = '<h2>Penjelasan singkat</h2>' + SU.teks.split('\n\n').map(p => {
+    if (!p.startsWith('Rekomendasi\n')) return `<p>${esc(p)}</p>`;
+    const butir = p.split('\n').slice(1).map(b => { const i = b.indexOf(': '); return `<li><b>${esc(b.slice(0, i))}:</b> ${esc(b.slice(i + 2))}</li>`; });
+    return `<h3>Rekomendasi</h3><ul class="rekom">${butir.join('')}</ul>`;
+  }).join('');
 }
 
 /* ------------------------------------------------------------------ peta */
@@ -277,12 +281,29 @@ const garisGrid = () => '#e3e3dd';
 function base(extra = {}) {
   const grid = garisGrid(), sumbu = {gridcolor: grid, zerolinecolor: grid, automargin: true};
   const lay = {paper_bgcolor: 'rgba(0,0,0,0)', plot_bgcolor: 'rgba(0,0,0,0)', font: {family: 'Source Sans 3, sans-serif', color: ink(), size: 13},
-    separators: ',.', margin: {l: 52, r: 16, t: 40, b: 48}, legend: {orientation: 'h', x: 0, y: 1.02, yanchor: 'bottom'}, hovermode: 'x unified', ...extra};
+    separators: ',.', margin: {l: 52, r: 16, t: 12, b: 48}, showlegend: false, hovermode: 'x unified', ...extra};
   Object.keys({xaxis: 1, yaxis: 1, ...extra}).filter(k => /^[xy]axis/.test(k)).forEach(k => lay[k] = {...sumbu, ...lay[k]});
   if (DEMO) lay.annotations = [...(lay.annotations || []), {text: 'data contoh', xref: 'paper', yref: 'paper', x: .5, y: .5, showarrow: false, font: {size: 30, color: 'rgba(183,121,31,.18)'}}];
   return lay;
 }
 const CFG = {responsive: true, displaylogo: false, displayModeBar: false};
+
+/* legenda dibuat sebagai HTML agar membungkus rapi di semua lebar layar; ketuk untuk menyembunyikan garis */
+function legendaGrafik(box, chartId, data) {
+  const butir = data.map((t, i) => ({t, i})).filter(o => o.t.name && o.t.showlegend !== false);
+  if (butir.length < 2) { box.innerHTML = ''; return; }
+  box.innerHTML = butir.map(({t, i}) => {
+    const warna = (t.line && t.line.color) || (t.marker && !Array.isArray(t.marker.color) && t.marker.color) || SUBUR;
+    const gaya = t.type === 'bar' ? `height:12px;background:${warna}` : `border-top:3px ${t.line && t.line.dash === 'dot' ? 'dotted' : 'solid'} ${warna}`;
+    return `<button type="button" data-i="${i}" aria-pressed="true"><span style="${gaya}"></span>${esc(t.name)}</button>`;
+  }).join('');
+  box.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+    const tampil = b.getAttribute('aria-pressed') !== 'true', i = +b.dataset.i, grup = data[i].legendgroup;
+    b.setAttribute('aria-pressed', tampil);
+    const idx = data.map((_, j) => j).filter(j => j === i || (grup && data[j].legendgroup === grup));
+    Plotly.restyle(chartId, {visible: tampil ? true : 'legendonly'}, idx);
+  }));
+}
 
 /* tiga grafik utama: satu grafik satu pesan, judul dihitung dari data */
 const rataBulanan = (tgl, val) => BULAN.map((_, m) => {
@@ -303,7 +324,7 @@ const CERITA = {
     const garis = (v, n, c) => ({x: BULAN, y: rataBulanan(h.tanggal, v), name: n, mode: 'lines+markers', line: {color: c, width: 3}, hovertemplate: '%{y:.1f} °C'});
     return [`Selat Linta rata-rata ${fmt(Math.abs(d), 1)} °C lebih ${d >= 0 ? 'dingin' : 'hangat'} daripada Laut Flores`,
       [garis(h.sst_utara, 'Laut Flores', HANGAT), garis(h.sst_linta, 'Selat Linta', DINGIN), garis(h.sst_selatan, 'Selatan Komodo', SUBUR)],
-      base({yaxis: {title: 'Suhu permukaan (°C)'}, legend: {orientation: 'h', x: 0, y: 1.02, yanchor: 'bottom', entrywidth: 135}}), 'Rata-rata suhu permukaan laut per bulan.'];
+      base({yaxis: {title: 'Suhu permukaan (°C)'}}), 'Rata-rata suhu permukaan laut per bulan.'];
   }],
   angin: ['Angin', () => {
     const e = SE.ekman_bulanan, puncak = e.M_off.indexOf(Math.max(...e.M_off));
@@ -319,6 +340,7 @@ function showCerita(k) {
   const [judul, data, layout, catatan] = CERITA[k][1]();
   $('#judulgrafik').textContent = judul; $('#catatanmudah').textContent = catatan;
   Plotly.react('chartmudah', data, layout, CFG);
+  legendaGrafik($('#legmudah'), 'chartmudah', data);
 }
 function ceritaInit() {
   tombol($('#cerita'), Object.entries(CERITA).map(([k, [n]]) => [k, n]), curCerita, showCerita);
@@ -332,20 +354,20 @@ const H = () => SE.harian;
 const CHARTS = [
   ['front', 'Posisi front harian', () => {
     const h = H();
-    return [[{x: h.tanggal, y: h.front, name: 'Mentah', line: {color: '#9cc3de', width: 1}},
-             {x: h.tanggal, y: h.front_low, name: 'Terfilter 31 hari', line: {color: DINGIN, width: 3}},
-             {x: h.tanggal, y: h.front_res, name: 'Residu', yaxis: 'y2', line: {color: HANGAT, width: 1}},
-             {x: h.tanggal, y: h.u3_linta, name: '<|u|³> Linta', yaxis: 'y3', line: {color: SUBUR, width: 1}}],
-      base({yaxis: {title: 'Jarak (km)', domain: [.7, 1]}, yaxis2: {title: 'Residu (km)', domain: [.35, .65]}, yaxis3: {title: '<|u|³> (m³/s³)', domain: [0, .3]}}),
+    return [[{x: h.tanggal, y: h.front, name: 'Posisi front harian', line: {color: '#9cc3de', width: 1}},
+             {x: h.tanggal, y: h.front_low, name: 'Rata-rata bergerak 31 hari', line: {color: DINGIN, width: 3}},
+             {x: h.tanggal, y: h.front_res, name: 'Residu posisi front', yaxis: 'y2', line: {color: HANGAT, width: 1}},
+             {x: h.tanggal, y: h.u3_linta, name: 'Kekuatan arus Linta ⟨|u|³⟩', yaxis: 'y3', line: {color: SUBUR, width: 1}}],
+      base({yaxis: {title: 'Jarak (km)', domain: [.7, 1]}, yaxis2: {title: 'Residu (km)', domain: [.35, .65]}, yaxis3: {title: '⟨|u|³⟩ (m³/s³)', domain: [0, .3]}}),
       `Posisi front dari SST MUR harian di transek ${esc(M.transek[0].nama)}: titik pertama tempat SST melewati isoterm tengah antara air selat dan air jauh, dengan gradien ≥ ${fmt(M.ambang_grad, 2)} °C/km. Residu dibandingkan dengan kekuatan arus pasut (sumber: ${esc(M.u3_sumber)}).`];
   }],
   ['sst', 'SST titik virtual', () => {
     const h = H();
     return [[{x: h.tanggal, y: h.sst_utara, name: 'Laut Flores', line: {color: HANGAT, width: 1}},
              {x: h.tanggal, y: h.sst_selatan, name: 'Selatan Komodo', line: {color: SUBUR, width: 1}},
-             {x: h.tanggal, y: h.sst_linta, name: 'Linta mentah', line: {color: '#9cc3de', width: 1}},
-             {x: h.tanggal, y: h.sst_linta_low, name: 'Linta terfilter', line: {color: DINGIN, width: 3}},
-             {x: h.tanggal, y: h.sst_linta_res, name: 'Linta residu', yaxis: 'y2', line: {color: DINGIN, width: 1}}],
+             {x: h.tanggal, y: h.sst_linta, name: 'Selat Linta (harian)', line: {color: '#9cc3de', width: 1}},
+             {x: h.tanggal, y: h.sst_linta_low, name: 'Selat Linta (31 hari)', line: {color: DINGIN, width: 3}},
+             {x: h.tanggal, y: h.sst_linta_res, name: 'Residu Selat Linta', yaxis: 'y2', line: {color: DINGIN, width: 1}}],
       base({yaxis: {title: 'SST (°C)', domain: [.4, 1]}, yaxis2: {title: 'Residu (°C)', domain: [0, .32]}}),
       'SST MUR harian di tiga titik virtual.'];
   }],
@@ -353,7 +375,7 @@ const CHARTS = [
     const s = SP.spektrum, mx = a => Math.max(...a.filter(v => v !== null));
     const nf = s.psd_front.map(v => v / mx(s.psd_front)), nu = s.psd_u3.map(v => v / mx(s.psd_u3));
     return [[{x: s.periode_front, y: nf, name: 'Residu posisi front', line: {color: HANGAT, width: 2.5}},
-             {x: s.periode_u3, y: nu, name: 'Residu <|u|³>', line: {color: SUBUR, width: 1.5, dash: 'dot'}}],
+             {x: s.periode_u3, y: nu, name: 'Residu kekuatan arus ⟨|u|³⟩', line: {color: SUBUR, width: 1.5, dash: 'dot'}}],
       base({hovermode: 'closest', xaxis: {type: 'log', title: 'Periode (hari)', range: [Math.log10(3), Math.log10(120)]}, yaxis: {type: 'log', title: 'PSD ternormalisasi'},
         shapes: [14.77, 13.66].map(p => ({type: 'line', x0: p, x1: p, yref: 'paper', y0: 0, y1: 1, line: {color: ABU, dash: 'dash', width: 1}}))}),
       `Spektrum Welch dari residu posisi front dan residu kekuatan arus. Puncak residu front di pita 12–17 hari: <b>${fmt(s.puncak_periode, 2)} hari</b>. Garis putus: periode purnama–perbani M2–S2 (14,77 hari) dan K1–O1 (13,66 hari).`];
@@ -369,14 +391,14 @@ const CHARTS = [
     return [[{x: k.fase_deg, y: k.front, name: 'Front (residu, km)', mode: 'lines+markers', line: {color: HANGAT, width: 3}},
              {x: k.fase_deg, y: k.sst, name: 'SST Linta (residu, °C)', yaxis: 'y2', mode: 'lines+markers', line: {color: DINGIN, width: 2}}],
       base({hovermode: 'closest', xaxis: {title: 'Fase siklus (°; 0 = puncak purnama)', tickvals: [-180, -90, 0, 90, 180]}, yaxis: {title: 'Residu front (km)'},
-            yaxis2: {title: 'Residu SST (°C)', overlaying: 'y', side: 'right', showgrid: false}, margin: {l: 52, r: 56, t: 40, b: 48}}),
+            yaxis2: {title: 'Residu SST (°C)', overlaying: 'y', side: 'right', showgrid: false}, margin: {l: 52, r: 56, t: 12, b: 48}}),
       `Hari dikelompokkan menurut fase siklus purnama–perbani (transformasi Hilbert <|u|³> terfilter 10–20 hari). Rentang posisi front dalam komposit = <b>${fmt(k.geser_obs_km, 1)} km</b>.`];
   }],
   ['ekman', 'Ekman & angin', () => {
     const e = SE.ekman_bulanan;
     return [[{x: BULAN, y: e.M_off, type: 'bar', name: 'Ekman menjauhi pantai (m²/s)', marker: {color: e.M_off.map(v => v > 0 ? SUBUR : ABU)}},
              {x: BULAN, y: e.u10, name: 'u₁₀ (m/s)', yaxis: 'y2', line: {color: DINGIN, width: 2}}, {x: BULAN, y: e.v10, name: 'v₁₀ (m/s)', yaxis: 'y2', line: {color: HANGAT, width: 2, dash: 'dot'}}],
-      base({yaxis: {title: 'M (m² s⁻¹)'}, yaxis2: {title: 'Angin (m s⁻¹)', overlaying: 'y', side: 'right', showgrid: false}, margin: {l: 52, r: 56, t: 40, b: 48}}),
+      base({yaxis: {title: 'M (m² s⁻¹)'}, yaxis2: {title: 'Angin (m s⁻¹)', overlaying: 'y', side: 'right', showgrid: false}, margin: {l: 52, r: 56, t: 12, b: 48}}),
       'Klimatologi bulanan ERA5 di pantai selatan Flores–Komodo. M = τ/(ρ|f|), τ = ρₐC_D|U₁₀|U₁₀; ke kiri dari arah angin di belahan bumi selatan.'];
   }],
   ['phi', 'φ & lapisan campuran', () => {
@@ -390,8 +412,8 @@ const CHARTS = [
   ['prof', 'Profil T & N²', () => {
     const P = SE.profil, tr = [];
     [['utara', HANGAT], ['selatan', SUBUR]].forEach(([k, c]) => ['DJF', 'JJA'].forEach(s => {
-      tr.push({x: P[k].T[s], y: P[k].depth, name: `${k} ${s}`, line: {color: c, width: 2, dash: s === 'DJF' ? 'dot' : 'solid'}});
-      tr.push({x: P[k].N2[s], y: P[k].zmid, name: `N² ${k} ${s}`, xaxis: 'x2', showlegend: false, line: {color: c, width: 2, dash: s === 'DJF' ? 'dot' : 'solid'}});
+      tr.push({x: P[k].T[s], y: P[k].depth, name: `${k === 'utara' ? 'Utara' : 'Selatan'}, musim ${s === 'DJF' ? 'barat' : 'timur'}`, legendgroup: k + s, line: {color: c, width: 2, dash: s === 'DJF' ? 'dot' : 'solid'}});
+      tr.push({x: P[k].N2[s], y: P[k].zmid, name: `N² ${k} ${s}`, xaxis: 'x2', showlegend: false, legendgroup: k + s, line: {color: c, width: 2, dash: s === 'DJF' ? 'dot' : 'solid'}});
     }));
     return [tr, base({hovermode: 'closest', xaxis: {title: 'T (°C)', domain: [0, .47]}, xaxis2: {title: 'N² (10⁻⁴ s⁻²)', domain: [.53, 1]},
       yaxis: {title: 'Kedalaman (m)', range: [300, 0]}}),
@@ -404,7 +426,7 @@ function showChart(k) {
   curChart = k; $('#tabs').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k));
   const spec = CHARTS.find(c => c[0] === k)[2]();
   if (!spec) {
-    Plotly.purge('chart'); $('#chart').style.display = 'none'; $('#chartnote').innerHTML = '';
+    Plotly.purge('chart'); $('#chart').style.display = 'none'; $('#chartnote').innerHTML = ''; $('#legchart').innerHTML = '';
     const hm = SE.harmonik, tg = SE.tabel_grad;
     $('#charttable').innerHTML = `<h3>Konstanta harmonik arus & elips pasut (D2)</h3><table class="stack"><thead><tr><th>Titik</th><th>Konstituen</th><th>Periode (jam)</th><th>u amp (m/s)</th><th>v amp (m/s)</th><th>Mayor (m/s)</th><th>Minor (m/s)</th><th>Inklinasi (°)</th><th>Rotasi</th></tr></thead><tbody>` +
       hm.map(r => `<tr><td>${esc(r.titik)}</td><td>${esc(r.konstituen)}</td><td class="n">${fmt(r.periode_jam, 2)}</td><td class="n">${fmt(r.u_amp, 3)}</td><td class="n">${fmt(r.v_amp, 3)}</td><td class="n">${fmt(r.mayor, 3)}</td><td class="n">${fmt(r.minor, 3)}</td><td class="n">${fmt(r.inklinasi, 1)}</td><td>${esc(r.rotasi)}</td></tr>`).join('') + '</tbody></table>' +
@@ -414,6 +436,7 @@ function showChart(k) {
   }
   $('#charttable').innerHTML = ''; $('#chart').style.display = 'block';
   Plotly.react('chart', spec[0], spec[1], CFG);
+  legendaGrafik($('#legchart'), 'chart', spec[0]);
   $('#chartnote').innerHTML = spec[2];
 }
 function detailGrafik() {

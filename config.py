@@ -117,9 +117,10 @@ RINGKASAN_TEMPLAT = (
     "Batas antara air hangat yang jernih dan air dingin yang kehijauan ada sekitar {front_jarak_km} km di utara "
     "tengah Selat Linta. Batas ini bergeser sekitar {geser_front_km} km mengikuti siklus pasang "
     "surut dua mingguan dan paling jelas terlihat pada musim timur.\n\n"
-    "Saran kami: (1) pilih lokasi selam air hangat dan jernih lebih dari {buffer_km} km di utara tengah Selat Linta; "
-    "(2) jangan pasang titik pantau karang tepat di garis batas, pasang sepasang di kedua sisinya; "
-    "(3) peringatkan penyelam soal arus deras dan air dingin mendadak di sekitar selat saat pasang purnama."
+    "Rekomendasi\n"
+    "Lokasi selam: pilih lokasi lebih dari {buffer_km} km di utara titik tengah Selat Linta supaya airnya hangat dan jernih.\n"
+    "Titik pantau karang: jangan dipasang tepat di garis batas. Pasang sepasang titik di kedua sisinya.\n"
+    "Keselamatan penyelam: beri peringatan soal arus deras di sekitar selat saat pasang purnama dan soal air yang tiba-tiba dingin pada musim timur."
 )
 
 # Versi bila SST Selat Linta di musim barat TIDAK jelas lebih dingin dari Laut Flores
@@ -135,9 +136,10 @@ RINGKASAN_TEMPLAT_TAK_JELAS = (
     "Batas antara air hangat dan air dingin di data suhu ada sekitar {front_jarak_km} km di utara tengah Selat Linta. "
     "Geserannya mengikuti siklus pasang surut dua mingguan sebesar sekitar {geser_front_km} km dengan hubungan yang lemah "
     "(korelasi {r_front}), sehingga kepastiannya masih perlu diuji lebih lanjut.\n\n"
-    "Saran kami: (1) pilih lokasi selam air hangat dan jernih lebih dari {buffer_km} km di utara tengah Selat Linta; "
-    "(2) jangan pasang titik pantau karang tepat di garis batas, pasang sepasang di kedua sisinya; "
-    "(3) peringatkan penyelam soal arus deras di sekitar selat saat pasang purnama dan air dingin mendadak pada musim timur."
+    "Rekomendasi\n"
+    "Lokasi selam: pilih lokasi lebih dari {buffer_km} km di utara titik tengah Selat Linta supaya airnya hangat dan jernih.\n"
+    "Titik pantau karang: jangan dipasang tepat di garis batas. Pasang sepasang titik di kedua sisinya.\n"
+    "Keselamatan penyelam: beri peringatan soal arus deras di sekitar selat saat pasang purnama dan soal air yang tiba-tiba dingin pada musim timur."
 )
 
 # Peran tim (panel 8)
